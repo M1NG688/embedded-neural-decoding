@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+generated/
+results/
+control/
+board_deploy/build/
+board_deploy/local_config.json
+*.ppk2
+*.log
+.env

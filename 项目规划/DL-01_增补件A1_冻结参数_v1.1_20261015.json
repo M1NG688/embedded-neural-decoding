@@ -1,0 +1,294 @@
+{
+  "protocol": "DL-01 addendum A1 v1.1",
+  "base": {
+    "protocol": "DL-01 v1.1",
+    "plan_sha256": "baef71199710ee1d1d5d3d77872f3c717c548313c1cb80e7cb65df285e7c1a7d",
+    "json_sha256": "fe53fec1c27fcc963d17395339bbcb101b7abedb8035b46cda40d10c0cfe1eaf"
+  },
+  "inherits_all_unspecified_settings_from_base": true,
+  "route1_change": {
+    "R1-C-FEAT_candidates": "4_of_v1.1_12_enumeration_with_Kf_equal_to_same_fold_R1-B_inner_selected_Kf",
+    "order_within_fold": "R1-B_before_R1-C-FEAT",
+    "seed_and_candidate_index": "unchanged_from_v1.1_12_enumeration",
+    "trainings": {
+      "T1_per_fold": 86,
+      "T2_per_subject": 46,
+      "total": 3828
+    },
+    "interpretation": "two_stage_inner_selection_C-FEAT_inner_scores_reuse_validation_labels_tuning_only_not_unbiased_estimate;outer_test_isolated;fixed_Kf_and_candidate_validation_labels_do_not_affect_weights;final_conclusions_outer_evaluation_only"
+  },
+  "route2_fNIRSNet": {
+    "source": {
+      "paper": "Wang et al. IEEE TNSRE 2023",
+      "doi": "10.1109/TNSRE.2023.3330911",
+      "code": "https://github.com/wzhlearning/fNIRSNet"
+    },
+    "layers": "Conv2d(1,F1,(1,W),bias=True,no_pad)->BN->Sigmoid->Conv2d(F1,F1,(rows,1),groups=F1,bias=True)->Conv2d(F1,F2,1,bias=True)->BN->Sigmoid->flatten(F2)->Linear(F2,2)",
+    "W": {
+      "A": 1000,
+      "B": 100
+    },
+    "rows": {
+      "A": 30,
+      "B": 72,
+      "EOG": 2
+    },
+    "dropout": false,
+    "max_norm": false,
+    "batchnorm": "PyTorch_2.6_default",
+    "C-FEAT": "concat_eeg_F2_then_fnirs_F2_Linear(2F2,2)_joint_shared_F1_F2",
+    "C-DEC": "as_R1-C-DEC",
+    "candidates": [
+      {
+        "index": 0,
+        "F1": 4,
+        "F2": 8
+      },
+      {
+        "index": 1,
+        "F1": 8,
+        "F2": 16
+      },
+      {
+        "index": 2,
+        "F1": 16,
+        "F2": 32
+      }
+    ],
+    "tie_order": [
+      "fewer_parameters",
+      "fewer_epochs"
+    ],
+    "tail_batch_rule": "route2_all_fits_incl_C-FEAT_and_EOG:if_last_batch_size_1_move_one_trial_from_previous_batch_e.g._[32,1]->[31,2];each_trial_once_per_epoch;batch<=32;no_drop_no_duplicate;no_eval_mode_switch;n_train<2_is_error"
+  },
+  "route3_ModernTCN_small": {
+    "source": {
+      "paper": "Luo & Wang ICLR 2024",
+      "code": "https://github.com/luodhhh/ModernTCN"
+    },
+    "revin": "not_used_project_convention_author_classification_path_constructs_but_does_not_call_RevIN",
+    "multi_scale": false,
+    "decomposition": false,
+    "stages": 1,
+    "blocks": 1,
+    "ffn_ratio": 2,
+    "patch": {
+      "A": {
+        "P": 10,
+        "tokens": 100
+      },
+      "B": {
+        "P": 5,
+        "tokens": 20
+      },
+      "EOG": {
+        "P": 10,
+        "tokens": 100
+      }
+    },
+    "large_small_kernel": {
+      "A": [
+        31,
+        5
+      ],
+      "B": [
+        13,
+        5
+      ],
+      "EOG": [
+        31,
+        5
+      ]
+    },
+    "padding": "odd_kernels_symmetric_same",
+    "deploy_merge": {
+      "where": "eval_mode_copy_original_weights_saved_no_training_after_merge",
+      "steps": [
+        "fold_large_BN_into_large_conv",
+        "fold_small_BN_into_small_conv",
+        "zero_pad_small_kernel_to_large_and_add_kernels_and_biases",
+        "fold_post_sum_BatchNorm1d(D)_into_merged_depthwise_conv_per_feature_d_across_variables",
+        "fold_stem_BN_into_stem_conv",
+        "no_BN_in_deployed_model"
+      ],
+      "tolerance": {
+        "samples_min": 64,
+        "max_abs": 0.0001,
+        "max_rel": 0.0001,
+        "rel_denominator": "max(|orig|,1e-6)",
+        "recorded": [
+          "max_abs_error",
+          "max_rel_error"
+        ]
+      }
+    },
+    "max_norm": false,
+    "batchnorm": "PyTorch_2.6_default",
+    "gelu": "exact",
+    "C-FEAT": "concat_flattened_eeg_then_fnirs_Linear_joint_shared_D_dropout",
+    "C-DEC": "as_R1-C-DEC",
+    "candidates": [
+      {
+        "index": 0,
+        "D": 4,
+        "dropout": 0.1
+      },
+      {
+        "index": 1,
+        "D": 8,
+        "dropout": 0.1
+      },
+      {
+        "index": 2,
+        "D": 4,
+        "dropout": 0.3
+      },
+      {
+        "index": 3,
+        "D": 8,
+        "dropout": 0.3
+      }
+    ],
+    "tie_order": [
+      "fewer_parameters",
+      "fewer_epochs",
+      "smaller_dropout"
+    ],
+    "layers": {
+      "stem": "per_variable_Conv1d(1,D,P,stride=P,bias=True)->BatchNorm1d(D)_shared_weights_batch_x_variables",
+      "large_branch": "Conv1d(M*D,M*D,L,groups=M*D,bias=False,pad=L//2)->BatchNorm1d(M*D)",
+      "small_branch": "Conv1d(M*D,M*D,S,groups=M*D,bias=False,pad=S//2)->separate_BatchNorm1d(M*D)",
+      "after_sum": "reshape(B*M,D,N)->BatchNorm1d(D)",
+      "ffn_within_variable": "Conv1d(M*D,M*D*r,1,groups=M,bias=True)->Dropout->GELU->Conv1d(M*D*r,M*D,1,groups=M,bias=True)->Dropout",
+      "ffn_across_variables": "permute_to_D_major->Conv1d(D*M,D*M*r,1,groups=D,bias=True)->Dropout->GELU->Conv1d(D*M*r,D*M,1,groups=D,bias=True)->Dropout->permute_back",
+      "residual": "block_input_plus_output",
+      "head": "GELU->Dropout->flatten(M*D*N)->Linear(M*D*N,2,bias=True)",
+      "C-FEAT_head": "each_branch_GELU_Dropout_flatten_concat_eeg_first_Linear(bias=True)"
+    },
+    "kernel_time_span_note": "3.1s_and_6.5s_are_receptive_spans_not_explicit_band_power_or_hemodynamic_extraction"
+  },
+  "controls_routes2_3": {
+    "R2-EOG": "route2_net_on_2_EOG_channels_candidate0_150_epochs_no_search",
+    "R3-EOG": "route3_net_on_2_EOG_channels_candidate0_150_epochs_no_search",
+    "reference_window_controls": "not_run_compute_saving_choice;no_architecture_matched_reference_controls_for_routes_2_3;negatives_of_other_models_cannot_exclude_reference_residual_normalization_or_missingness_use;positive_risks_still_apply"
+  },
+  "structure_ids": {
+    "R2-A": 7,
+    "R2-B": 8,
+    "R2-C-FEAT": 9,
+    "R2-EOG": 10,
+    "R3-A": 11,
+    "R3-B": 12,
+    "R3-C-FEAT": 13,
+    "R3-EOG": 14
+  },
+  "statistics": {
+    "route1_confirmatory_family": "unchanged_6_tests_route1_only",
+    "routes2_3": "all_comparisons_exploratory_uncorrected_declared_before_any_results",
+    "deployment_selection": "inner_validation_or_HW-01_prewritten_accuracy_plus_energy_rule_never_test_scores"
+  },
+  "run_volume_estimate_unmeasured": {
+    "route1": 3828,
+    "route2": 1798,
+    "route3": 2320
+  },
+  "implementation_notes": {
+    "adam_fused": {
+      "call": "torch.optim.Adam(fused=True)_on_CUDA",
+      "record": [
+        "torch_version",
+        "device",
+        "fused_flag"
+      ],
+      "unavailable": "error_no_silent_fallback",
+      "guarantee": "bitwise_only_same_environment_repeat_and_resume",
+      "selfcheck": "synthetic_gradients_params_and_adam_state_vs_nonfused_abs1e-6_rel1e-5_several_steps"
+    },
+    "route1_temporal_conv1d": {
+      "weight_mapping": "(F1,1,1,kt)->(F1,1,kt)_Conv2d_default_init",
+      "even_kernel_padding": "left_floor((k-1)/2)_right_ceil((k-1)/2)",
+      "selfcheck": "forward_input_grad_weight_grad_one_update_vs_Conv2d_abs1e-5_rel1e-5",
+      "version_tag": "temporal_conv=conv1d_v1",
+      "resume": "refuse_if_version_differs",
+      "note": "near_ties_may_change_selection_no_claim_identical_to_Conv2d_backend"
+    },
+    "finite_check": {
+      "flags": [
+        "loss",
+        "pre_update_grads",
+        "post_update_params",
+        "post_update_adam_exp_avg_and_exp_avg_sq",
+        "bn_running_mean_var"
+      ],
+      "sync": "one_per_step",
+      "not_allowed": [
+        "post_update_weights_only",
+        "numeric_sum_as_finiteness"
+      ],
+      "failure": "step_fails_fold_not_committed",
+      "selfcheck": "inject_nan_inf_into_each_flag_source_fails_at_that_step"
+    },
+    "resume": {
+      "write": "temp_dir_then_validate_all_structures_and_identities_then_manifest_with_file_hashes_then_atomic_rename",
+      "reuse_only_if": [
+        "code_hashes",
+        "effective_params_v1.1_plus_A1",
+        "data_files_and_channel_map",
+        "splits",
+        "environment_and_backends_incl_fused_adam_and_temporal_conv_version",
+        "ABC_reference_identity",
+        "completion_manifest_hashes_match",
+        "no_failure_marker"
+      ],
+      "reject": [
+        "corrupt",
+        "missing",
+        "duplicate",
+        "identity_mismatch"
+      ],
+      "incomplete": "mark_abandoned_rerun_from_scratch_never_mix",
+      "saved": [
+        "R1-C-FEAT_Kf_source",
+        "inner_selection_details"
+      ],
+      "test_statement": "each_committed_model_has_one_fixed_test_result_no_test_side_selection;recomputation_of_uncommitted_partial_tests_logged_and_never_used_to_change_plan",
+      "selfcheck": [
+        "interrupt_at_various_points",
+        "corrupt_completed_fold",
+        "param_or_backend_change_refused",
+        "continuous_vs_resumed_bitwise_same_environment"
+      ]
+    }
+  },
+  "revision_of": {
+    "version": "A1 v1.0",
+    "md_sha256": "6e65d156c8be34e819f7dcc959e6136a01ee11cf41acba14f3123a850f3a6789",
+    "json_sha256": "9ded9ae543878de8d9c9839e540a072e36a17f161f37b842170903793be0a50e",
+    "review": "协作记录/2026-10-15_员工6号_DL-01_增补件A1_v1.0_审核.md",
+    "items": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ]
+  },
+  "selfcheck_additions": {
+    "route2_tail_batch": {
+      "N": [
+        16,
+        20,
+        32,
+        33,
+        40,
+        65
+      ],
+      "single_sample_counterexample": true,
+      "cover": [
+        "eeg",
+        "fnirs",
+        "fusion",
+        "eog"
+      ]
+    }
+  }
+}

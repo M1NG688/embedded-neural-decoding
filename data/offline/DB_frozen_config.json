@@ -1,0 +1,2493 @@
+{
+  "params": {
+    "path": "项目规划/TRAIN-01_冻结参数_F01_20261014.json",
+    "sha256": "0fe3e00bc0d09cf7b668c09714e9488aea448e2e73634414ef2ab9042d0d421a"
+  },
+  "channel_map": {
+    "path": "交接输出/2026-10-14_TRAIN-01_数据核验与ABC可训练协议/TRAIN-01_实际通道映射.json",
+    "sha256": "c3d0f1308db9fe8bdad2a6dd8ff018d4ca9606218607b77a81494e004ddcc0ee"
+  },
+  "code": {
+    "code\\mlpipe\\__init__.py": "92291cc8ef4aad06e037c2292d649d784ed7ecc6f53f4d867eba8541962d24a8",
+    "code\\mlpipe\\data_io.py": "db2392ace75b211a31aff0da1b3350eed2a9a760a5ed7f318963a75235cbe16f",
+    "code\\mlpipe\\dgen_data.py": "0f0f0eea3fa6f7dd308a3f7e60aefc572310318cd3efc6eca37911c486ed86af",
+    "code\\mlpipe\\dgen_eval.py": "dc246d63d3c4c81bb0be3f239459da733a4ec2c21341f10e37983967e40f3a30",
+    "code\\mlpipe\\dgen_fidelity.py": "c658a470621958b45849f87cf8963dfdbec9b9a1fe8769583eda4bc3fabe706e",
+    "code\\mlpipe\\dgen_model.py": "12be6f13b159824967d79b7a1aa64ec86299751ade97843b11d867a5b7bb76dd",
+    "code\\mlpipe\\dgen_synthetic.py": "c4879250027b6fb22039a2f517732b33136be6e071302b0d24f3ffaf2d9cf56f",
+    "code\\mlpipe\\eeg.py": "33286ebdd3ceef1be47808f841c3db24b15ab477535969c97b0f83222f61e289",
+    "code\\mlpipe\\evaluate.py": "4bb0758eb2cc59350cdec14d8ae9b367ea803208701bd04dbb58c26ce29753cc",
+    "code\\mlpipe\\featuretable.py": "b91921622ec9bc375e0bf0d2d065a408965393e3684ad9ab46e2410bb5b92225",
+    "code\\mlpipe\\filters.py": "50047184ce7dec04ce362dc531e222ef144bb74d1300c691ddab46cd48ba947f",
+    "code\\mlpipe\\metrics.py": "b31818b1331e6d373d0b7479ada77f2c3aec067b5841e695fd07caf9da049d9a",
+    "code\\mlpipe\\models.py": "7edb4f9982a78530bef4e9dbc32432e064c0320c7698fe4e98cec7f1dc6fc974",
+    "code\\mlpipe\\nirs.py": "7b256f010b843544162e4d94d2f40e8d1bf54da573776a665d04f6311ea0a5f7",
+    "code\\mlpipe\\params.py": "98893eee14e0edc78430401dc5d4acfdf9d0f3de3600065dee351e011e6951d4",
+    "code\\mlpipe\\structures.py": "86ddfe789a99c29377fa5a61764c070e5ee74288939335fee0e02ebc49118892",
+    "code\\mlpipe\\synthetic.py": "3b31452e43192e82dc3a12ca04c8ff3e167f84f0c596dd03e50e579455d78904",
+    "code\\dlpipe\\__init__.py": "b380ac14e342d33bd3be670f6c74e7caf24ce789399f37d033f846a8670758d2",
+    "code\\dlpipe\\config.py": "3093ec374eb6439952c8fc12654d2c6a2839cbb9aee90728b9fc508a52bee95b",
+    "code\\dlpipe\\evaluate.py": "5733e51d7323f8fda1437dd691337ce135e0dc1777321a0d80b6cc699340d937",
+    "code\\dlpipe\\inputs.py": "a452c4cd3db2fe1905f19ae8dde7b1d8498d257d4d23530549c34a4fbbc23880",
+    "code\\dlpipe\\nets.py": "c1f675cf2255d4c0d60f9a94af6d7d7850ab0bbd6754dd57b724b55c2e6e101e",
+    "code\\dlpipe\\power.py": "9af67cb36763e5087eee727ac5d659bb92f636141f80f2d7fa4ee32993ac0788",
+    "code\\dlpipe\\standardize.py": "fc990399b8c6c6147aa7e39497f74b6ad17bc444f7591647a16ce57298a6093e",
+    "code\\dlpipe\\stats.py": "9d55450d951593a3fae35860889cc02438a5beeaea71aa02159cd707ed4f6288",
+    "code\\dlpipe\\train.py": "ad19ac7093eb94b9b0b964bf71628300de4a81cadb797b9254713862130b4d2a",
+    "code\\snn3pipe\\__init__.py": "a6c530cfe7312dfac6a686d861aa95e9a1af6e67d3a7f2ea94208fd033ed0cad",
+    "code\\snn3pipe\\config.py": "115178f68c9860c4a7561bb1f53157555b3d0078f66a2b6d9db0118a14bc7674",
+    "code\\snn3pipe\\control.py": "8b9c4977f37c27e5fe2b1667b28460ac49d03c9cdc78fb3b69934e21f2f5a988",
+    "code\\snn3pipe\\evaluate.py": "c5d58cac411c74455b440b40296f292785b13bc487b9838a3291e7130356757c",
+    "code\\snn3pipe\\inputs.py": "61036c6438b704fbb1a8e9b53da0a545f3be524e62deb5efe9dc25247761a4f0",
+    "code\\snn3pipe\\kernels.py": "9648748b274d43d54a3980be365651c49d6191808a7cdc67b1f6c142fe618abf",
+    "code\\snn3pipe\\kernels3.py": "b23f89c32dcdb0a2dea028d614746cc215b68cc551043953effba52c2dff7a59",
+    "code\\snn3pipe\\nets.py": "bd0ee131d1808dd003df03636f2526f5f833080a919b873b12a21841588c6050",
+    "code\\snn3pipe\\nets3.py": "355a33704676fc3a02758c12665464b082d118384cf2bf5bd67deec412030591",
+    "code\\snn3pipe\\ops.py": "6c3eca6537c0b8e98321d51433d4686bb38bcc4313a688cf0f32a0c591ef3a53",
+    "code\\snn3pipe\\ops_trad.py": "2d6baece5c027405d6aecab0f9e403b80af5e78451a3ed8b016bb8db5ce845ce",
+    "code\\snn3pipe\\summary.py": "1ae78565a772c9b477446ce3b7fd01c922bce315a7c136a6986e85e056a507a5",
+    "code\\snn3pipe\\train.py": "b1f917a91a92cbd90846c7beb4cb1bf0a0777188a7341e9231d52a918291c10a",
+    "code\\snn3pipe\\verify.py": "11eaf4ac6d958ec5ef4f016cc5f6b85c19b9f77c36bf07e579a87d865a06e4f7",
+    "code\\val2\\audit_da.py": "e7e14dcc41f4237105e12aa861ca2b389cd126b5be9f74624b4803f17a24b78a",
+    "code\\run_dl.py": "d95844db48a073a7234689f5102b495997c4c1bb372cfe3aa3c4cb0b9930dafb",
+    "code\\run_snn3.py": "e9f8a2aefdf0b5d58b772995f8164d02b614c856038913e7abf8d8c3e0540698",
+    "code\\val2\\db_data.py": "52bc5dd5e8d902ddd0bb31f1aa0f5f37b45e8724ddb918f0295bd7c4e7d903b0",
+    "code\\val2\\db_quality.py": "88db364f8d31adf022aff1042708954c0847aa2bf58886b2e9b00f060a4062eb",
+    "code\\val2\\db_pilot.py": "3d4bcc369ce4b3fde8dbbe044c757ed99bf8b1a9cd35c4776244988fa2ebbc8d"
+  },
+  "data_manifest_sha256": "a258e25f880a657b9ab87cccb6a0df51a0da0ff1b9977cf541d217cca4030580",
+  "da_task": "Shin2017 MI, segments 1/3/5",
+  "db_task": "Shin2018 WG/BL; segments 1/2/3",
+  "n_code_files": 46,
+  "status": "DB CPU pilot and 54 permutation fits complete; summary verified from persisted results",
+  "db_manifest": {
+    "files": [
+      {
+        "rel": "Dataset description_MATLAB.pdf",
+        "bytes": 413817,
+        "mtime_ns": 1794068645368777600
+      },
+      {
+        "rel": "EEG_01-26_MATLAB.zip",
+        "bytes": 6091239135,
+        "mtime_ns": 1794071559677909900
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\cnt_dsr.mat",
+        "bytes": 61036418,
+        "mtime_ns": 1506600632000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\cnt_nback.mat",
+        "bytes": 89861267,
+        "mtime_ns": 1477437636000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\cnt_wg.mat",
+        "bytes": 84602428,
+        "mtime_ns": 1506600812000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600634000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437638000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600812000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\mrk_dsr.mat",
+        "bytes": 1889,
+        "mtime_ns": 1506600634000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\mrk_nback.mat",
+        "bytes": 2709,
+        "mtime_ns": 1477437638000000000
+      },
+      {
+        "rel": "extracted\\VP001-EEG\\mrk_wg.mat",
+        "bytes": 600,
+        "mtime_ns": 1506600812000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\cnt_dsr.mat",
+        "bytes": 8180907,
+        "mtime_ns": 1506589724000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\cnt_nback.mat",
+        "bytes": 11685024,
+        "mtime_ns": 1477440518000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\cnt_wg.mat",
+        "bytes": 11101232,
+        "mtime_ns": 1506589886000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589724000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440518000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589886000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\mrk_dsr.mat",
+        "bytes": 372,
+        "mtime_ns": 1506589724000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\mrk_nback.mat",
+        "bytes": 469,
+        "mtime_ns": 1477440518000000000
+      },
+      {
+        "rel": "extracted\\VP001-NIRS\\mrk_wg.mat",
+        "bytes": 596,
+        "mtime_ns": 1506589886000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\cnt_dsr.mat",
+        "bytes": 61468299,
+        "mtime_ns": 1506600636000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\cnt_nback.mat",
+        "bytes": 90432007,
+        "mtime_ns": 1477437648000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\cnt_wg.mat",
+        "bytes": 85049888,
+        "mtime_ns": 1506600816000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600636000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437652000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600816000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\mrk_dsr.mat",
+        "bytes": 1898,
+        "mtime_ns": 1506600636000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\mrk_nback.mat",
+        "bytes": 2710,
+        "mtime_ns": 1477437652000000000
+      },
+      {
+        "rel": "extracted\\VP002-EEG\\mrk_wg.mat",
+        "bytes": 599,
+        "mtime_ns": 1506600816000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\cnt_dsr.mat",
+        "bytes": 8144274,
+        "mtime_ns": 1506589724000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\cnt_nback.mat",
+        "bytes": 11734710,
+        "mtime_ns": 1477440536000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\cnt_wg.mat",
+        "bytes": 11180866,
+        "mtime_ns": 1506589886000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589724000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440536000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589888000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589724000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\mrk_nback.mat",
+        "bytes": 466,
+        "mtime_ns": 1477440536000000000
+      },
+      {
+        "rel": "extracted\\VP002-NIRS\\mrk_wg.mat",
+        "bytes": 591,
+        "mtime_ns": 1506589888000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\cnt_dsr.mat",
+        "bytes": 59845720,
+        "mtime_ns": 1506600638000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\cnt_nback.mat",
+        "bytes": 88769793,
+        "mtime_ns": 1477437662000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\cnt_wg.mat",
+        "bytes": 84587939,
+        "mtime_ns": 1506600818000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600640000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437664000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600820000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\mrk_dsr.mat",
+        "bytes": 1874,
+        "mtime_ns": 1506600640000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\mrk_nback.mat",
+        "bytes": 2696,
+        "mtime_ns": 1477437664000000000
+      },
+      {
+        "rel": "extracted\\VP003-EEG\\mrk_wg.mat",
+        "bytes": 602,
+        "mtime_ns": 1506600820000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\cnt_dsr.mat",
+        "bytes": 8100210,
+        "mtime_ns": 1506589724000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\cnt_nback.mat",
+        "bytes": 11548145,
+        "mtime_ns": 1477440556000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\cnt_wg.mat",
+        "bytes": 11186305,
+        "mtime_ns": 1506589888000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440556000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589888000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440556000000000
+      },
+      {
+        "rel": "extracted\\VP003-NIRS\\mrk_wg.mat",
+        "bytes": 592,
+        "mtime_ns": 1506589888000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\cnt_dsr.mat",
+        "bytes": 60300343,
+        "mtime_ns": 1506600640000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\cnt_nback.mat",
+        "bytes": 88288986,
+        "mtime_ns": 1477437676000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\cnt_wg.mat",
+        "bytes": 84525517,
+        "mtime_ns": 1506600822000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600642000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437678000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600822000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\mrk_dsr.mat",
+        "bytes": 1875,
+        "mtime_ns": 1506600642000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\mrk_nback.mat",
+        "bytes": 2685,
+        "mtime_ns": 1477437678000000000
+      },
+      {
+        "rel": "extracted\\VP004-EEG\\mrk_wg.mat",
+        "bytes": 604,
+        "mtime_ns": 1506600822000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\cnt_dsr.mat",
+        "bytes": 8035636,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\cnt_nback.mat",
+        "bytes": 11528786,
+        "mtime_ns": 1477440576000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\cnt_wg.mat",
+        "bytes": 11104306,
+        "mtime_ns": 1506589890000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440576000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589890000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\mrk_nback.mat",
+        "bytes": 465,
+        "mtime_ns": 1477440576000000000
+      },
+      {
+        "rel": "extracted\\VP004-NIRS\\mrk_wg.mat",
+        "bytes": 599,
+        "mtime_ns": 1506589890000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\cnt_dsr.mat",
+        "bytes": 60088975,
+        "mtime_ns": 1506600644000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\cnt_nback.mat",
+        "bytes": 89069768,
+        "mtime_ns": 1477437690000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\cnt_wg.mat",
+        "bytes": 85338591,
+        "mtime_ns": 1506600826000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600644000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437692000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600826000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\mrk_dsr.mat",
+        "bytes": 1874,
+        "mtime_ns": 1506600644000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\mrk_nback.mat",
+        "bytes": 2677,
+        "mtime_ns": 1477437692000000000
+      },
+      {
+        "rel": "extracted\\VP005-EEG\\mrk_wg.mat",
+        "bytes": 603,
+        "mtime_ns": 1506600826000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\cnt_dsr.mat",
+        "bytes": 8042304,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\cnt_nback.mat",
+        "bytes": 11468076,
+        "mtime_ns": 1477440596000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\cnt_wg.mat",
+        "bytes": 11157695,
+        "mtime_ns": 1506589890000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440596000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589890000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\mrk_nback.mat",
+        "bytes": 466,
+        "mtime_ns": 1477440596000000000
+      },
+      {
+        "rel": "extracted\\VP005-NIRS\\mrk_wg.mat",
+        "bytes": 584,
+        "mtime_ns": 1506589890000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\cnt_dsr.mat",
+        "bytes": 60309755,
+        "mtime_ns": 1506600646000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\cnt_nback.mat",
+        "bytes": 88681398,
+        "mtime_ns": 1477437704000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\cnt_wg.mat",
+        "bytes": 84933058,
+        "mtime_ns": 1506600830000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600648000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437706000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600830000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\mrk_dsr.mat",
+        "bytes": 1855,
+        "mtime_ns": 1506600648000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\mrk_nback.mat",
+        "bytes": 2698,
+        "mtime_ns": 1477437706000000000
+      },
+      {
+        "rel": "extracted\\VP006-EEG\\mrk_wg.mat",
+        "bytes": 600,
+        "mtime_ns": 1506600830000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\cnt_dsr.mat",
+        "bytes": 8026874,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\cnt_nback.mat",
+        "bytes": 11490153,
+        "mtime_ns": 1477440618000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\cnt_wg.mat",
+        "bytes": 11138380,
+        "mtime_ns": 1506589892000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440618000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589892000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\mrk_dsr.mat",
+        "bytes": 377,
+        "mtime_ns": 1506589726000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\mrk_nback.mat",
+        "bytes": 464,
+        "mtime_ns": 1477440618000000000
+      },
+      {
+        "rel": "extracted\\VP006-NIRS\\mrk_wg.mat",
+        "bytes": 589,
+        "mtime_ns": 1506589892000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\cnt_dsr.mat",
+        "bytes": 60374475,
+        "mtime_ns": 1506600648000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\cnt_nback.mat",
+        "bytes": 88814390,
+        "mtime_ns": 1477437718000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\cnt_wg.mat",
+        "bytes": 85016419,
+        "mtime_ns": 1506600832000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600650000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437720000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600834000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\mrk_dsr.mat",
+        "bytes": 1869,
+        "mtime_ns": 1506600650000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\mrk_nback.mat",
+        "bytes": 2696,
+        "mtime_ns": 1477437720000000000
+      },
+      {
+        "rel": "extracted\\VP007-EEG\\mrk_wg.mat",
+        "bytes": 602,
+        "mtime_ns": 1506600834000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\cnt_dsr.mat",
+        "bytes": 8006421,
+        "mtime_ns": 1506589728000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\cnt_nback.mat",
+        "bytes": 11496500,
+        "mtime_ns": 1477440640000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\cnt_wg.mat",
+        "bytes": 11113465,
+        "mtime_ns": 1506589892000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589728000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440642000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589894000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\mrk_dsr.mat",
+        "bytes": 375,
+        "mtime_ns": 1506589728000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\mrk_nback.mat",
+        "bytes": 465,
+        "mtime_ns": 1477440642000000000
+      },
+      {
+        "rel": "extracted\\VP007-NIRS\\mrk_wg.mat",
+        "bytes": 581,
+        "mtime_ns": 1506589894000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\cnt_dsr.mat",
+        "bytes": 60345244,
+        "mtime_ns": 1506600652000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\cnt_nback.mat",
+        "bytes": 88709507,
+        "mtime_ns": 1477437730000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\cnt_wg.mat",
+        "bytes": 85201235,
+        "mtime_ns": 1506600836000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600652000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437734000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600838000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\mrk_dsr.mat",
+        "bytes": 1863,
+        "mtime_ns": 1506600652000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\mrk_nback.mat",
+        "bytes": 2685,
+        "mtime_ns": 1477437734000000000
+      },
+      {
+        "rel": "extracted\\VP008-EEG\\mrk_wg.mat",
+        "bytes": 595,
+        "mtime_ns": 1506600838000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\cnt_dsr.mat",
+        "bytes": 8116949,
+        "mtime_ns": 1506589730000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\cnt_nback.mat",
+        "bytes": 11493236,
+        "mtime_ns": 1477440660000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\cnt_wg.mat",
+        "bytes": 11141677,
+        "mtime_ns": 1506589894000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589730000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440660000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589894000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\mrk_dsr.mat",
+        "bytes": 378,
+        "mtime_ns": 1506589730000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440660000000000
+      },
+      {
+        "rel": "extracted\\VP008-NIRS\\mrk_wg.mat",
+        "bytes": 583,
+        "mtime_ns": 1506589894000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\cnt_dsr.mat",
+        "bytes": 60313137,
+        "mtime_ns": 1506600654000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\cnt_nback.mat",
+        "bytes": 88874237,
+        "mtime_ns": 1477437744000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\cnt_wg.mat",
+        "bytes": 84942911,
+        "mtime_ns": 1506600840000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600654000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437748000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600840000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\mrk_dsr.mat",
+        "bytes": 1869,
+        "mtime_ns": 1506600654000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\mrk_nback.mat",
+        "bytes": 2703,
+        "mtime_ns": 1477437748000000000
+      },
+      {
+        "rel": "extracted\\VP009-EEG\\mrk_wg.mat",
+        "bytes": 602,
+        "mtime_ns": 1506600840000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\cnt_dsr.mat",
+        "bytes": 8163141,
+        "mtime_ns": 1506589730000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\cnt_nback.mat",
+        "bytes": 11496417,
+        "mtime_ns": 1477440680000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\cnt_wg.mat",
+        "bytes": 11184606,
+        "mtime_ns": 1506589896000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589730000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440680000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589896000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\mrk_dsr.mat",
+        "bytes": 375,
+        "mtime_ns": 1506589730000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\mrk_nback.mat",
+        "bytes": 468,
+        "mtime_ns": 1477440680000000000
+      },
+      {
+        "rel": "extracted\\VP009-NIRS\\mrk_wg.mat",
+        "bytes": 594,
+        "mtime_ns": 1506589896000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\cnt_dsr.mat",
+        "bytes": 60272811,
+        "mtime_ns": 1506600656000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\cnt_nback.mat",
+        "bytes": 88623813,
+        "mtime_ns": 1477437758000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\cnt_wg.mat",
+        "bytes": 84940460,
+        "mtime_ns": 1506600844000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600658000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437762000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600844000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\mrk_dsr.mat",
+        "bytes": 1849,
+        "mtime_ns": 1506600658000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\mrk_nback.mat",
+        "bytes": 2705,
+        "mtime_ns": 1477437762000000000
+      },
+      {
+        "rel": "extracted\\VP010-EEG\\mrk_wg.mat",
+        "bytes": 604,
+        "mtime_ns": 1506600844000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\cnt_dsr.mat",
+        "bytes": 8014723,
+        "mtime_ns": 1506589732000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\cnt_nback.mat",
+        "bytes": 11473364,
+        "mtime_ns": 1477440700000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\cnt_wg.mat",
+        "bytes": 11120433,
+        "mtime_ns": 1506589896000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589732000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440700000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589896000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\mrk_dsr.mat",
+        "bytes": 375,
+        "mtime_ns": 1506589732000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\mrk_nback.mat",
+        "bytes": 468,
+        "mtime_ns": 1477440700000000000
+      },
+      {
+        "rel": "extracted\\VP010-NIRS\\mrk_wg.mat",
+        "bytes": 599,
+        "mtime_ns": 1506589896000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\cnt_dsr.mat",
+        "bytes": 60383343,
+        "mtime_ns": 1506600660000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\cnt_nback.mat",
+        "bytes": 89284009,
+        "mtime_ns": 1477437772000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\cnt_wg.mat",
+        "bytes": 85120157,
+        "mtime_ns": 1506600846000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600660000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437776000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600848000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\mrk_dsr.mat",
+        "bytes": 1864,
+        "mtime_ns": 1506600660000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\mrk_nback.mat",
+        "bytes": 2690,
+        "mtime_ns": 1477437776000000000
+      },
+      {
+        "rel": "extracted\\VP011-EEG\\mrk_wg.mat",
+        "bytes": 596,
+        "mtime_ns": 1506600848000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\cnt_dsr.mat",
+        "bytes": 8062311,
+        "mtime_ns": 1506589732000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\cnt_nback.mat",
+        "bytes": 11501500,
+        "mtime_ns": 1477440720000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\cnt_wg.mat",
+        "bytes": 11124159,
+        "mtime_ns": 1506589898000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589732000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440720000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589898000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\mrk_dsr.mat",
+        "bytes": 377,
+        "mtime_ns": 1506589732000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\mrk_nback.mat",
+        "bytes": 465,
+        "mtime_ns": 1477440720000000000
+      },
+      {
+        "rel": "extracted\\VP011-NIRS\\mrk_wg.mat",
+        "bytes": 595,
+        "mtime_ns": 1506589898000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\cnt_dsr.mat",
+        "bytes": 60293373,
+        "mtime_ns": 1506600662000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\cnt_nback.mat",
+        "bytes": 88855154,
+        "mtime_ns": 1477437786000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\cnt_wg.mat",
+        "bytes": 84789127,
+        "mtime_ns": 1506600850000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600664000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437790000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600852000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\mrk_dsr.mat",
+        "bytes": 1856,
+        "mtime_ns": 1506600664000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\mrk_nback.mat",
+        "bytes": 2707,
+        "mtime_ns": 1477437790000000000
+      },
+      {
+        "rel": "extracted\\VP012-EEG\\mrk_wg.mat",
+        "bytes": 597,
+        "mtime_ns": 1506600852000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\cnt_dsr.mat",
+        "bytes": 8035458,
+        "mtime_ns": 1506589734000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\cnt_nback.mat",
+        "bytes": 11483364,
+        "mtime_ns": 1477440738000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\cnt_wg.mat",
+        "bytes": 11156722,
+        "mtime_ns": 1506589898000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589734000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440740000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589898000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589734000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\mrk_nback.mat",
+        "bytes": 468,
+        "mtime_ns": 1477440740000000000
+      },
+      {
+        "rel": "extracted\\VP012-NIRS\\mrk_wg.mat",
+        "bytes": 591,
+        "mtime_ns": 1506589898000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\cnt_dsr.mat",
+        "bytes": 60493125,
+        "mtime_ns": 1506600666000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\cnt_nback.mat",
+        "bytes": 88972572,
+        "mtime_ns": 1477437800000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\cnt_wg.mat",
+        "bytes": 85025743,
+        "mtime_ns": 1506600854000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600666000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437804000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600854000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\mrk_dsr.mat",
+        "bytes": 1875,
+        "mtime_ns": 1506600666000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\mrk_nback.mat",
+        "bytes": 2699,
+        "mtime_ns": 1477437804000000000
+      },
+      {
+        "rel": "extracted\\VP013-EEG\\mrk_wg.mat",
+        "bytes": 596,
+        "mtime_ns": 1506600854000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\cnt_dsr.mat",
+        "bytes": 8043122,
+        "mtime_ns": 1506589734000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\cnt_nback.mat",
+        "bytes": 11439828,
+        "mtime_ns": 1477440758000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\cnt_wg.mat",
+        "bytes": 11147026,
+        "mtime_ns": 1506589900000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589734000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440758000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589900000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\mrk_dsr.mat",
+        "bytes": 378,
+        "mtime_ns": 1506589734000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\mrk_nback.mat",
+        "bytes": 466,
+        "mtime_ns": 1477440758000000000
+      },
+      {
+        "rel": "extracted\\VP013-NIRS\\mrk_wg.mat",
+        "bytes": 591,
+        "mtime_ns": 1506589900000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\cnt_dsr.mat",
+        "bytes": 60078540,
+        "mtime_ns": 1506600668000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\cnt_nback.mat",
+        "bytes": 88572050,
+        "mtime_ns": 1477437816000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\cnt_wg.mat",
+        "bytes": 85469750,
+        "mtime_ns": 1506600858000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600668000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437818000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600858000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\mrk_dsr.mat",
+        "bytes": 1880,
+        "mtime_ns": 1506600668000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\mrk_nback.mat",
+        "bytes": 2707,
+        "mtime_ns": 1477437818000000000
+      },
+      {
+        "rel": "extracted\\VP014-EEG\\mrk_wg.mat",
+        "bytes": 602,
+        "mtime_ns": 1506600858000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\cnt_dsr.mat",
+        "bytes": 7991713,
+        "mtime_ns": 1506589736000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\cnt_nback.mat",
+        "bytes": 11416380,
+        "mtime_ns": 1477440776000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\cnt_wg.mat",
+        "bytes": 11185440,
+        "mtime_ns": 1506589900000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589736000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440776000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589900000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\mrk_dsr.mat",
+        "bytes": 377,
+        "mtime_ns": 1506589736000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440776000000000
+      },
+      {
+        "rel": "extracted\\VP014-NIRS\\mrk_wg.mat",
+        "bytes": 592,
+        "mtime_ns": 1506589900000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\cnt_dsr.mat",
+        "bytes": 60139699,
+        "mtime_ns": 1506600670000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\cnt_nback.mat",
+        "bytes": 88771126,
+        "mtime_ns": 1477437828000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\cnt_wg.mat",
+        "bytes": 85125372,
+        "mtime_ns": 1506600860000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600672000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437832000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600862000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\mrk_dsr.mat",
+        "bytes": 1897,
+        "mtime_ns": 1506600672000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\mrk_nback.mat",
+        "bytes": 2703,
+        "mtime_ns": 1477437832000000000
+      },
+      {
+        "rel": "extracted\\VP015-EEG\\mrk_wg.mat",
+        "bytes": 603,
+        "mtime_ns": 1506600862000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\cnt_dsr.mat",
+        "bytes": 7993852,
+        "mtime_ns": 1506589738000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\cnt_nback.mat",
+        "bytes": 11558744,
+        "mtime_ns": 1477440794000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\cnt_wg.mat",
+        "bytes": 11156709,
+        "mtime_ns": 1506589902000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589738000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440796000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589902000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\mrk_dsr.mat",
+        "bytes": 377,
+        "mtime_ns": 1506589738000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\mrk_nback.mat",
+        "bytes": 468,
+        "mtime_ns": 1477440796000000000
+      },
+      {
+        "rel": "extracted\\VP015-NIRS\\mrk_wg.mat",
+        "bytes": 590,
+        "mtime_ns": 1506589902000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\cnt_dsr.mat",
+        "bytes": 60089276,
+        "mtime_ns": 1506600674000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\cnt_nback.mat",
+        "bytes": 88504365,
+        "mtime_ns": 1477437844000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\cnt_wg.mat",
+        "bytes": 85149336,
+        "mtime_ns": 1506600864000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600674000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437846000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600866000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\mrk_dsr.mat",
+        "bytes": 1895,
+        "mtime_ns": 1506600674000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\mrk_nback.mat",
+        "bytes": 2696,
+        "mtime_ns": 1477437846000000000
+      },
+      {
+        "rel": "extracted\\VP016-EEG\\mrk_wg.mat",
+        "bytes": 599,
+        "mtime_ns": 1506600866000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\cnt_dsr.mat",
+        "bytes": 8008945,
+        "mtime_ns": 1506589738000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\cnt_nback.mat",
+        "bytes": 11429972,
+        "mtime_ns": 1477440812000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\cnt_wg.mat",
+        "bytes": 11162648,
+        "mtime_ns": 1506589902000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589738000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440814000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589902000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\mrk_dsr.mat",
+        "bytes": 375,
+        "mtime_ns": 1506589738000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440814000000000
+      },
+      {
+        "rel": "extracted\\VP016-NIRS\\mrk_wg.mat",
+        "bytes": 589,
+        "mtime_ns": 1506589902000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\cnt_dsr.mat",
+        "bytes": 60059350,
+        "mtime_ns": 1506600676000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\cnt_nback.mat",
+        "bytes": 88500124,
+        "mtime_ns": 1477437858000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\cnt_wg.mat",
+        "bytes": 85194468,
+        "mtime_ns": 1506600868000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600676000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437860000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600868000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\mrk_dsr.mat",
+        "bytes": 1870,
+        "mtime_ns": 1506600676000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\mrk_nback.mat",
+        "bytes": 2705,
+        "mtime_ns": 1477437860000000000
+      },
+      {
+        "rel": "extracted\\VP017-EEG\\mrk_wg.mat",
+        "bytes": 591,
+        "mtime_ns": 1506600868000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\cnt_dsr.mat",
+        "bytes": 8012595,
+        "mtime_ns": 1506589740000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\cnt_nback.mat",
+        "bytes": 11438275,
+        "mtime_ns": 1477440832000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\cnt_wg.mat",
+        "bytes": 11157915,
+        "mtime_ns": 1506589902000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589740000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440832000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589740000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440832000000000
+      },
+      {
+        "rel": "extracted\\VP017-NIRS\\mrk_wg.mat",
+        "bytes": 584,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\cnt_dsr.mat",
+        "bytes": 60355685,
+        "mtime_ns": 1506600678000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\cnt_nback.mat",
+        "bytes": 88964833,
+        "mtime_ns": 1477437870000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\cnt_wg.mat",
+        "bytes": 85358797,
+        "mtime_ns": 1506600872000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600680000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437874000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600872000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\mrk_dsr.mat",
+        "bytes": 1865,
+        "mtime_ns": 1506600680000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\mrk_nback.mat",
+        "bytes": 2698,
+        "mtime_ns": 1477437874000000000
+      },
+      {
+        "rel": "extracted\\VP018-EEG\\mrk_wg.mat",
+        "bytes": 592,
+        "mtime_ns": 1506600872000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\cnt_dsr.mat",
+        "bytes": 7992642,
+        "mtime_ns": 1506589740000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\cnt_nback.mat",
+        "bytes": 11443398,
+        "mtime_ns": 1477440850000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\cnt_wg.mat",
+        "bytes": 11173236,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589740000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440850000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\mrk_dsr.mat",
+        "bytes": 375,
+        "mtime_ns": 1506589740000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\mrk_nback.mat",
+        "bytes": 465,
+        "mtime_ns": 1477440850000000000
+      },
+      {
+        "rel": "extracted\\VP018-NIRS\\mrk_wg.mat",
+        "bytes": 584,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\cnt_dsr.mat",
+        "bytes": 60331066,
+        "mtime_ns": 1506600682000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\cnt_nback.mat",
+        "bytes": 88855151,
+        "mtime_ns": 1477437884000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\cnt_wg.mat",
+        "bytes": 84756277,
+        "mtime_ns": 1506600876000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600682000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437888000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600876000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\mrk_dsr.mat",
+        "bytes": 1880,
+        "mtime_ns": 1506600682000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\mrk_nback.mat",
+        "bytes": 2717,
+        "mtime_ns": 1477437888000000000
+      },
+      {
+        "rel": "extracted\\VP019-EEG\\mrk_wg.mat",
+        "bytes": 598,
+        "mtime_ns": 1506600876000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\cnt_dsr.mat",
+        "bytes": 7989777,
+        "mtime_ns": 1506589742000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\cnt_nback.mat",
+        "bytes": 11503703,
+        "mtime_ns": 1477440868000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\cnt_wg.mat",
+        "bytes": 11100726,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589742000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440870000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\mrk_dsr.mat",
+        "bytes": 377,
+        "mtime_ns": 1506589742000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\mrk_nback.mat",
+        "bytes": 465,
+        "mtime_ns": 1477440870000000000
+      },
+      {
+        "rel": "extracted\\VP019-NIRS\\mrk_wg.mat",
+        "bytes": 590,
+        "mtime_ns": 1506589904000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\cnt_dsr.mat",
+        "bytes": 60433502,
+        "mtime_ns": 1506600684000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\cnt_nback.mat",
+        "bytes": 88983420,
+        "mtime_ns": 1477437900000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\cnt_wg.mat",
+        "bytes": 85475111,
+        "mtime_ns": 1506600878000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600684000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437902000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600880000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\mrk_dsr.mat",
+        "bytes": 1867,
+        "mtime_ns": 1506600684000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\mrk_nback.mat",
+        "bytes": 2693,
+        "mtime_ns": 1477437902000000000
+      },
+      {
+        "rel": "extracted\\VP020-EEG\\mrk_wg.mat",
+        "bytes": 599,
+        "mtime_ns": 1506600880000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\cnt_dsr.mat",
+        "bytes": 8140840,
+        "mtime_ns": 1506589742000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\cnt_nback.mat",
+        "bytes": 11425558,
+        "mtime_ns": 1477440888000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\cnt_wg.mat",
+        "bytes": 11282135,
+        "mtime_ns": 1506589906000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589744000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440888000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589906000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\mrk_dsr.mat",
+        "bytes": 378,
+        "mtime_ns": 1506589744000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440888000000000
+      },
+      {
+        "rel": "extracted\\VP020-NIRS\\mrk_wg.mat",
+        "bytes": 594,
+        "mtime_ns": 1506589906000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\cnt_dsr.mat",
+        "bytes": 60296257,
+        "mtime_ns": 1506600686000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\cnt_nback.mat",
+        "bytes": 88844945,
+        "mtime_ns": 1477437912000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\cnt_wg.mat",
+        "bytes": 84846095,
+        "mtime_ns": 1506600882000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600688000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437916000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600882000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\mrk_dsr.mat",
+        "bytes": 1876,
+        "mtime_ns": 1506600688000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\mrk_nback.mat",
+        "bytes": 2711,
+        "mtime_ns": 1477437916000000000
+      },
+      {
+        "rel": "extracted\\VP021-EEG\\mrk_wg.mat",
+        "bytes": 600,
+        "mtime_ns": 1506600882000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\cnt_dsr.mat",
+        "bytes": 8044643,
+        "mtime_ns": 1506589744000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\cnt_nback.mat",
+        "bytes": 11448909,
+        "mtime_ns": 1477440906000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\cnt_wg.mat",
+        "bytes": 11117844,
+        "mtime_ns": 1506589906000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589744000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440906000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589906000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589744000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440906000000000
+      },
+      {
+        "rel": "extracted\\VP021-NIRS\\mrk_wg.mat",
+        "bytes": 582,
+        "mtime_ns": 1506589906000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\cnt_dsr.mat",
+        "bytes": 60319651,
+        "mtime_ns": 1506600690000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\cnt_nback.mat",
+        "bytes": 88857717,
+        "mtime_ns": 1477437926000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\cnt_wg.mat",
+        "bytes": 84974615,
+        "mtime_ns": 1506600886000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600690000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437930000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600886000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\mrk_dsr.mat",
+        "bytes": 1888,
+        "mtime_ns": 1506600690000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\mrk_nback.mat",
+        "bytes": 2704,
+        "mtime_ns": 1477437930000000000
+      },
+      {
+        "rel": "extracted\\VP022-EEG\\mrk_wg.mat",
+        "bytes": 601,
+        "mtime_ns": 1506600886000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\cnt_dsr.mat",
+        "bytes": 8006020,
+        "mtime_ns": 1506589746000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\cnt_nback.mat",
+        "bytes": 11448018,
+        "mtime_ns": 1477440926000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\cnt_wg.mat",
+        "bytes": 11124353,
+        "mtime_ns": 1506589908000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589746000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440926000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589908000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\mrk_dsr.mat",
+        "bytes": 377,
+        "mtime_ns": 1506589746000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\mrk_nback.mat",
+        "bytes": 466,
+        "mtime_ns": 1477440926000000000
+      },
+      {
+        "rel": "extracted\\VP022-NIRS\\mrk_wg.mat",
+        "bytes": 578,
+        "mtime_ns": 1506589908000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\cnt_dsr.mat",
+        "bytes": 60142568,
+        "mtime_ns": 1506600692000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\cnt_nback.mat",
+        "bytes": 88506422,
+        "mtime_ns": 1477437940000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\cnt_wg.mat",
+        "bytes": 85066560,
+        "mtime_ns": 1506600890000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600692000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477437944000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600890000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\mrk_dsr.mat",
+        "bytes": 1881,
+        "mtime_ns": 1506600692000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\mrk_nback.mat",
+        "bytes": 2708,
+        "mtime_ns": 1477437944000000000
+      },
+      {
+        "rel": "extracted\\VP023-EEG\\mrk_wg.mat",
+        "bytes": 592,
+        "mtime_ns": 1506600890000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\cnt_dsr.mat",
+        "bytes": 8052358,
+        "mtime_ns": 1506589746000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\cnt_nback.mat",
+        "bytes": 11400887,
+        "mtime_ns": 1477440944000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\cnt_wg.mat",
+        "bytes": 11136795,
+        "mtime_ns": 1506589908000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589746000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440946000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589908000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\mrk_dsr.mat",
+        "bytes": 375,
+        "mtime_ns": 1506589746000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\mrk_nback.mat",
+        "bytes": 466,
+        "mtime_ns": 1477440946000000000
+      },
+      {
+        "rel": "extracted\\VP023-NIRS\\mrk_wg.mat",
+        "bytes": 588,
+        "mtime_ns": 1506589908000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\cnt_dsr.mat",
+        "bytes": 60303812,
+        "mtime_ns": 1506600694000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\cnt_nback.mat",
+        "bytes": 88543404,
+        "mtime_ns": 1477438228000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\cnt_wg.mat",
+        "bytes": 85362580,
+        "mtime_ns": 1506600892000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600696000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477438230000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600894000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\mrk_dsr.mat",
+        "bytes": 1886,
+        "mtime_ns": 1506600696000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\mrk_nback.mat",
+        "bytes": 2718,
+        "mtime_ns": 1477438230000000000
+      },
+      {
+        "rel": "extracted\\VP024-EEG\\mrk_wg.mat",
+        "bytes": 606,
+        "mtime_ns": 1506600894000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\cnt_dsr.mat",
+        "bytes": 7991210,
+        "mtime_ns": 1506589748000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\cnt_nback.mat",
+        "bytes": 11421560,
+        "mtime_ns": 1477440964000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\cnt_wg.mat",
+        "bytes": 11166458,
+        "mtime_ns": 1506589908000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589748000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440964000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\mrk_dsr.mat",
+        "bytes": 376,
+        "mtime_ns": 1506589748000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\mrk_nback.mat",
+        "bytes": 468,
+        "mtime_ns": 1477440964000000000
+      },
+      {
+        "rel": "extracted\\VP024-NIRS\\mrk_wg.mat",
+        "bytes": 598,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\cnt_dsr.mat",
+        "bytes": 60236709,
+        "mtime_ns": 1506600698000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\cnt_nback.mat",
+        "bytes": 88402003,
+        "mtime_ns": 1477438238000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\cnt_wg.mat",
+        "bytes": 85250569,
+        "mtime_ns": 1506600896000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600698000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477438240000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600896000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\mrk_dsr.mat",
+        "bytes": 1892,
+        "mtime_ns": 1506600698000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\mrk_nback.mat",
+        "bytes": 2707,
+        "mtime_ns": 1477438240000000000
+      },
+      {
+        "rel": "extracted\\VP025-EEG\\mrk_wg.mat",
+        "bytes": 598,
+        "mtime_ns": 1506600896000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\cnt_dsr.mat",
+        "bytes": 7956779,
+        "mtime_ns": 1506589748000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\cnt_nback.mat",
+        "bytes": 11441585,
+        "mtime_ns": 1477440982000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\cnt_wg.mat",
+        "bytes": 11126107,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589748000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477440982000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\mrk_dsr.mat",
+        "bytes": 375,
+        "mtime_ns": 1506589748000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\mrk_nback.mat",
+        "bytes": 467,
+        "mtime_ns": 1477440982000000000
+      },
+      {
+        "rel": "extracted\\VP025-NIRS\\mrk_wg.mat",
+        "bytes": 585,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\cnt_dsr.mat",
+        "bytes": 60139384,
+        "mtime_ns": 1506600700000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\cnt_nback.mat",
+        "bytes": 88340624,
+        "mtime_ns": 1477438248000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\cnt_wg.mat",
+        "bytes": 84984009,
+        "mtime_ns": 1506600900000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\mnt_dsr.mat",
+        "bytes": 1274,
+        "mtime_ns": 1506600700000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\mnt_nback.mat",
+        "bytes": 1275,
+        "mtime_ns": 1477438252000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\mnt_wg.mat",
+        "bytes": 1272,
+        "mtime_ns": 1506600900000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\mrk_dsr.mat",
+        "bytes": 1884,
+        "mtime_ns": 1506600700000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\mrk_nback.mat",
+        "bytes": 2708,
+        "mtime_ns": 1477438252000000000
+      },
+      {
+        "rel": "extracted\\VP026-EEG\\mrk_wg.mat",
+        "bytes": 600,
+        "mtime_ns": 1506600900000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\cnt_dsr.mat",
+        "bytes": 8010652,
+        "mtime_ns": 1506589750000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\cnt_nback.mat",
+        "bytes": 11404394,
+        "mtime_ns": 1477441000000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\cnt_wg.mat",
+        "bytes": 11125086,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\mnt_dsr.mat",
+        "bytes": 1411,
+        "mtime_ns": 1506589750000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\mnt_nback.mat",
+        "bytes": 1410,
+        "mtime_ns": 1477441000000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\mnt_wg.mat",
+        "bytes": 1409,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\mrk_dsr.mat",
+        "bytes": 377,
+        "mtime_ns": 1506589750000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\mrk_nback.mat",
+        "bytes": 468,
+        "mtime_ns": 1477441000000000000
+      },
+      {
+        "rel": "extracted\\VP026-NIRS\\mrk_wg.mat",
+        "bytes": 589,
+        "mtime_ns": 1506589910000000000
+      },
+      {
+        "rel": "NIRS_01-26_MATLAB.zip",
+        "bytes": 797840805,
+        "mtime_ns": 1794069006240074400
+      },
+      {
+        "rel": "SHA256.txt",
+        "bytes": 175,
+        "mtime_ns": 1794071602167510900
+      }
+    ],
+    "manifest_sha256": "b84191bb1ccef2cfe9adab76ceedd17bf8262fd5d6a3962a05a99636d1aaf1fa",
+    "zip_sha256_txt": [
+      "ffdade4e16b00ff78ea10c2850ff22bb04798959c38f55b0edc3888df0615c73 *EEG_01-26_MATLAB.zip",
+      "96f367a8ee3126ef96d247e3e76439a1795a00a37a77332850fed83a35ae6be5 *NIRS_01-26_MATLAB.zip"
+    ],
+    "n_files": 472
+  },
+  "db_effective_input": {
+    "brain_channels": 28,
+    "eog_channels": [
+      "VEOG",
+      "HEOG"
+    ],
+    "nirs_source": "concentration_mmol_L",
+    "concentration_scale_to_uM": 1000,
+    "lowpass_hz": 0.2,
+    "paired_trials": false,
+    "development_original_sessions": [
+      1,
+      2
+    ],
+    "test_original_session": 3,
+    "min_valid_nirs_channels": 29,
+    "stop_exclusion_fraction_above": 0.05,
+    "permutation_seed": 20261108
+  },
+  "db_quality_gate_sha256": "ea2777e188ec37839b11828864a11d47901373e864d716d4f8671e818f8ad002",
+  "db_frozen_selections": {
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s01/R1-A_model.json": "0ef6c81527b87091d3fc6dcc7be85e612ce0b7804895f70f06af2b2872c2e8ae",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s01/R1-B_model.json": "8d85722981c25f32b4f1c3bc5bc5d31b55e2079b575035a4983d14747d27b911",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s01/R2-B_model.json": "80092725a63f7692d571919eb7fddf3a29dc9ae98268899bae7c1137119cfa68",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s02/R1-A_model.json": "5b3ff9335be2d5c7ae8dc342bcbef605b1191d5b503056971f0157e807195ebf",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s02/R1-B_model.json": "dea39adc25c91e6c566ebe0bf6a91b2b2db178018f4faef49a96c30f7124fb32",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s02/R2-B_model.json": "0c983a106e62a8c641e883f6b90e24276c91d9667f5c4284b4a126653f4bcf2c",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s03/R1-A_model.json": "bcfc1dd8320c69ef5b88fde63c8e1cbf407c7b88bfce08c0bd9f13647a94be40",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s03/R1-B_model.json": "0c9e7de3717985826343c061d296cd10ca49061c95aada91667f8570722369c2",
+    "results/DL_正式_R1R2_20261016_01/folds/T1_s03/R2-B_model.json": "019f37b99254c791ff060a51fa355dc1c14b81119fc2f7eab7b3d0c36de33420",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s01/R1-A_model.json": "b258ec58afeb71e059b80f58fb486e39ec8237baac30e0a8ee0719ed8636d3ea",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s01/R1-B_model.json": "eda8368201d2817c057f64f6c17f321c3dab6edcef330617ac1a26398c33a52b",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s01/R2-B_model.json": "c8c11cff8f509c7ca75a724c61b7d614d4dc6b1986afccc8d06a8330418faa44",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s02/R1-A_model.json": "8710fc804deda718eccfe1e80b18770234314bb035056307387e2a7332dde32c",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s02/R1-B_model.json": "406cec8f6ae6b21fb4df0fdaeef7e072871ef73a8fc7077c89cc803c2e54b45b",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s02/R2-B_model.json": "d24d11b421dd4e220c590e2b33e96607d34b49bd2522a633e262512f94f8ab1b",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s03/R1-A_model.json": "92cdb9e901dbc5644431644f2c15a56fb4644ae393c6beba128402d1f45679b5",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s03/R1-B_model.json": "d54b206dbb9d229421a9d9e8d485d1d397c1f0f034307c2678fc0b1d67c02990",
+    "results/DL_正式_R1R2_20261016_01/folds/T2_s03/R2-B_model.json": "5e116ebc689159af4e0b342dafc50f122357ed256870442346318378e1184353",
+    "results/SNN3_formal_20261104/folds/T1_s01/S3-A_model.json": "eedd37c124d3b5283e93900dc8614e23717d2161a1d9faad53bd5d1c89c5ca3c",
+    "results/SNN3_formal_20261104/folds/T1_s01/S3-B_model.json": "8aa2e3acf5cd7c1efb59fede02c6f36c66b744699f9202b752ee5d05b67f5340",
+    "results/SNN3_formal_20261104/folds/T1_s02/S3-A_model.json": "06d033e97ff910a623c3fafe6d265dcdac5052d9068c63fa533d50f056bcc092",
+    "results/SNN3_formal_20261104/folds/T1_s02/S3-B_model.json": "9abf272e4445c4c3bed99dc10d7230cdf5effe5d36f4019244e827097cceff23",
+    "results/SNN3_formal_20261104/folds/T1_s03/S3-A_model.json": "d19945c3ca00b4816f22f75953d720e4b3bc598d1d80a01b8eb0505baba8f76b",
+    "results/SNN3_formal_20261104/folds/T1_s03/S3-B_model.json": "d958aa0143d8bde2052e49b9f6f6ff23edf031b39f9b71566d05aef8b0fb6d63",
+    "results/SNN3_formal_20261104/folds/T2_s01/S3-A_model.json": "7a63d20bdb54b17794404729f3f3b8a77dc460baf2dc9aeebac7ffcbf657e054",
+    "results/SNN3_formal_20261104/folds/T2_s01/S3-B_model.json": "55b9d1e8c97b209ba9436961b79520869a60d3028b136b0d5eaabb99e2cacae0",
+    "results/SNN3_formal_20261104/folds/T2_s02/S3-A_model.json": "6202d97f2306a44bf2a0a7cf140867b875452bb314ea17386cbef524b108ad55",
+    "results/SNN3_formal_20261104/folds/T2_s02/S3-B_model.json": "3083022b1056bf41dffd65c59ae9dce8cdc8642514a4d4a93519726f5acebf85",
+    "results/SNN3_formal_20261104/folds/T2_s03/S3-A_model.json": "d706e62a6ebd1c8e805b3fefe0b4bc3e0aed7b31dbc5edf5b43b0a97d695a216",
+    "results/SNN3_formal_20261104/folds/T2_s03/S3-B_model.json": "78cc1929661b9d694add61529be3948a8017095da1bb2c720cc44cedff243445"
+  },
+  "db_pilot_training_run_code_sha256": "e49e34532e7dd2045dcd043811b356322c1adb19c8f28bb72c85ed309f19979a",
+  "db_pilot_postrun_change": "Fix numpy.bool_ JSON serialization and validate persisted permutation keys. Training paths unchanged.",
+  "db_cpu_results_sha256": {
+    "observed.json": "1eb5f0c4dc4d4f294d4fcad2b2014bae83555883580204a297b2892a0d62ad8b",
+    "permutation.json": "cf849c41a45159ac01bae3eadd422992714d14fba4f7b0f86e64cb3553e68e74",
+    "preflight.json": "2b00c23a88a821358d7ba0136a56082ee3274c22529a37b9fbc178396ab0bc07",
+    "scale_check.json": "b5df9e30a57e2344463c82f446714cc4f7304e59b1eb4c6a21c0824571375e6a"
+  }
+}

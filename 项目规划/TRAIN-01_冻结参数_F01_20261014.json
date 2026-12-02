@@ -1,0 +1,460 @@
+{
+  "protocol": "TRAIN-01 v1.0 + freeze addendum F01",
+  "status": "FROZEN_ABC_PROTOCOL_ONLY",
+  "date": "2026-10-14",
+  "run_authorized": false,
+  "roles": {
+    "protocol_design_after_freeze": "user_and_Claude",
+    "implementation": "Claude_efficiency_assistant",
+    "independent_protocol_and_code_review": "Codex_employee6",
+    "project_status_maintenance": "Claude_efficiency_assistant",
+    "final_approval_and_formal_run_schedule": "user"
+  },
+  "data": {
+    "raw_root": "D:\\EEG_fNIRS_Data\\shin2017_raw",
+    "archives_subdir": "archives",
+    "eeg_path_template": "extracted\\EEG\\subject {subject:02d}\\with occular artifact",
+    "nirs_path_template": "extracted\\NIRS\\subject {subject:02d}",
+    "subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "original_target_sessions": [
+      2,
+      4,
+      6
+    ],
+    "class_encoding": {
+      "MA": 1,
+      "BL": 0
+    },
+    "eeg_event_codes": {
+      "MA": 16,
+      "BL": 32
+    },
+    "nirs_event_codes": {
+      "MA": 1,
+      "BL": 2
+    },
+    "pairing": [
+      "subject",
+      "original_session",
+      "trial_ordinal"
+    ],
+    "signal_shape": "samples_channels"
+  },
+  "windows": {
+    "reference_seconds": [
+      -5,
+      -2
+    ],
+    "task_seconds": [
+      0,
+      10
+    ],
+    "index_convention": "zero_based_half_open",
+    "onset_index": "ceil(mrk.time_ms * fs / 1000 - 1e-9)",
+    "cue_shift_seconds": 0,
+    "own_clock_per_modality": true
+  },
+  "eeg": {
+    "fs_hz": 200,
+    "unit": "microvolt",
+    "brain_channels": 30,
+    "reference": "provided_linked_mastoids",
+    "eog_channels": [
+      "VEOG",
+      "HEOG"
+    ],
+    "ica": false,
+    "car": false,
+    "downsample": false,
+    "filter_order": [
+      {
+        "type": "butter_highpass",
+        "hz": 1,
+        "order": 2
+      },
+      {
+        "type": "iirnotch",
+        "hz": 50,
+        "Q": 30,
+        "order": 2
+      },
+      {
+        "type": "butter_lowpass",
+        "hz": 40,
+        "order": 4
+      }
+    ],
+    "filter_execution": "causal_SOS_continuous_session",
+    "initialization": "each_stage_sosfilt_zi_times_own_first_valid_input",
+    "E1": {
+      "bands_hz": [
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          13,
+          30
+        ]
+      ],
+      "per_band_highpass_order": 4,
+      "per_band_lowpass_order": 4,
+      "power": "mean_square",
+      "feature": "ln(max(P_task,eps)/max(P_ref,eps))",
+      "eps_power_uV2": 1e-12,
+      "order": "channel_then_theta_alpha_beta",
+      "dimension": 90,
+      "bandpass_construction": "4th_order_highpass_then_4th_order_lowpass_separate_SOS_designs",
+      "SOS_per_band": 4,
+      "same_definition_for_EOG_control": true
+    },
+    "E2": {
+      "supersedes": "RMS_peak_to_peak",
+      "feature_order": [
+        "log_variance_ratio",
+        "mobility_task_minus_ref",
+        "complexity_task_minus_ref"
+      ],
+      "variance_ddof": 0,
+      "derivative": "continuous_backward_difference_times_fs",
+      "mobility": "sqrt(max(v1,eps1)/max(v0,eps0))",
+      "complexity": "sqrt(max(v2,eps2)/max(v1,eps1))/mobility",
+      "eps0_uV2": 1e-12,
+      "eps1_uV2_per_s2": 4e-08,
+      "eps2_uV2_per_s4": 0.0016,
+      "mobility_unit": "1/s_not_Hz",
+      "dimension": 90
+    }
+  },
+  "nirs": {
+    "fs_hz": 10,
+    "input_unit": "V_intensity",
+    "physical_channels": 36,
+    "wavelengths_nm": [
+      760,
+      850
+    ],
+    "wavelength_layout": "first_36_760_then_36_850",
+    "I0": "mean_of_session_samples_0_to_9_if_all_are_positive_and_finite_per_column",
+    "classification_before_I0_ready": false,
+    "OD": "-ln(I/I0)_valid_positive_only",
+    "extinction_decadic_M_inverse_cm_inverse": [
+      [
+        586,
+        1548.52
+      ],
+      [
+        1058,
+        691.32
+      ]
+    ],
+    "extinction_column_order": [
+      "HbO",
+      "HbR"
+    ],
+    "distance_cm": 3,
+    "ppf": [
+      6,
+      6
+    ],
+    "concentration_equation": "OD = ln(10) * diag(distance_cm * ppf) * E * c_M",
+    "output_scale_M_to_uM": 1000000,
+    "output_unit": "micromol/L",
+    "color_layout": "36_HbO_then_36_HbR",
+    "filter": {
+      "type": "butter_lowpass",
+      "hz": 0.2,
+      "order": 2,
+      "execution": "causal_SOS_continuous_session",
+      "initialization": "sosfilt_zi_times_first_valid_concentration",
+      "highpass_main": null
+    },
+    "baseline": "subtract_filtered_reference_mean",
+    "N1": {
+      "feature_order": [
+        "mean",
+        "OLS_slope_with_intercept"
+      ],
+      "time_s": "0,0.1,...,9.9",
+      "dimension": 144
+    },
+    "N2": {
+      "feature_order": [
+        "signed_max",
+        "population_variance",
+        "biased_skew",
+        "biased_Fisher_excess_kurtosis"
+      ],
+      "variance_ddof": 0,
+      "skew_kurt_zero_variance_floor_uM2": 1e-12,
+      "degenerate_skew_kurt_value": 0,
+      "dimension": 288
+    },
+    "N3": {
+      "feature_order": [
+        "HRF_OLS_beta_with_intercept",
+        "mean"
+      ],
+      "SPM_parameters": [
+        6,
+        16,
+        1,
+        1,
+        6,
+        0,
+        32
+      ],
+      "kernel": "gamma_pdf(shape6,scale1)-gamma_pdf(shape16,scale1)/6",
+      "kernel_grid_seconds": [
+        0,
+        32,
+        0.1
+      ],
+      "kernel_normalization": "discrete_sum_1",
+      "stimulus": "100_samples_of_1_at_10Hz",
+      "template": "convolve_then_same_causal_lowpass_zero_initial_state_take_first100",
+      "HbR_sign_flip": false,
+      "dimension": 144
+    },
+    "concentration_and_filter_start_index_zero_based": 10,
+    "preserve_original_session_sample_index": true,
+    "first_10_concentration_positions": "uninitialized_invalid_not_zero_or_trimmed"
+  },
+  "quality": {
+    "uses_labels_or_performance": false,
+    "intensity_nonpositive_or_nonfinite": "causal_physical_channel_latch_until_session_end_both_wavelengths_and_both_chromophores",
+    "eeg_nonfinite": "causal_channel_latch_until_session_end",
+    "reset": "session_only",
+    "flat_rule": "all_raw_reference_samples_identical_OR_all_raw_task_samples_identical_current_trial_invalid_channel",
+    "amplitude_rejection": null,
+    "saturation_threshold": null,
+    "minimum_valid_brain_channels": 24,
+    "minimum_valid_nirs_physical_channels": 29,
+    "C_requires_both_modalities": true,
+    "missing_indicator_feature": false,
+    "imputer": "per_fit_training_valid_feature_mean",
+    "fully_missing_feature": {
+      "imputation": 0,
+      "mean": 0,
+      "scale": 1,
+      "flag": "inactive_feature"
+    },
+    "scaler": "per_fit_training_feature_mean_population_std",
+    "std_floor": 1e-12,
+    "below_std_floor_scale": 1,
+    "minimum_train_per_class": "max(8,ceil(0.8*nominal_class_count_in_current_fit))",
+    "failure_action": "stop_task_batch_and_report_no_silent_subject_or_fold_removal",
+    "retained_test_metrics_minimum_per_class_fraction": 0.8,
+    "all_trial_metrics": "rejected_count_as_incorrect_FN_of_true_class_fixed_denominators",
+    "nirs_flat_rule": "either_raw_wavelength_column_all_identical_in_reference_OR_task_window_invalidates_this_trial_physical_channel"
+  },
+  "models": {
+    "LDA": {
+      "implementation": "sklearn.LinearDiscriminantAnalysis",
+      "solver": "lsqr",
+      "shrinkage": "auto",
+      "priors": [
+        0.5,
+        0.5
+      ],
+      "search": null
+    },
+    "SVM": {
+      "implementation": "sklearn.LinearSVC",
+      "penalty": "l2",
+      "loss": "squared_hinge",
+      "dual": false,
+      "C_candidates": [
+        0.01,
+        0.1,
+        1
+      ],
+      "class_weight": "balanced",
+      "tol": 1e-05,
+      "max_iter": 20000,
+      "random_state": 20261014
+    },
+    "threshold": 0,
+    "positive_rule": "score>0_is_MA_else_BL"
+  },
+  "fusion": {
+    "FEAT": "EEG_then_NIRS_concat_per_feature_train_scaling_one_head",
+    "DEC": "each_head_signed_hyperplane_distance_in_its_train_standardized_space_then_equal_mean",
+    "DEC_formula": "0.5*(f_eeg/norm(w_eeg)+f_nirs/norm(w_nirs))",
+    "DEC_min_norm": 1e-12,
+    "DEC_probability_claim": false,
+    "DEC_SVM_C": "same_C_both_heads_selected_on_fused_validation_BA",
+    "DEC_OOF_scale_fitting": false
+  },
+  "splits": {
+    "T1_outer": "29_LOSO_test_1_train_28_subjects_all_target_sessions",
+    "T1_inner": "sorted_28_training_subjects_split_into_four_contiguous_groups_of_7",
+    "T2_outer": {
+      "development_original_sessions": [
+        2,
+        4
+      ],
+      "test_original_session": 6
+    },
+    "T2_inner": "2_train_4_validate_and_4_train_2_validate_then_refit_combined_40",
+    "LDA_inner_search": false,
+    "selection": "all_trial_BA_subject_macro_for_T1_equal_validation_session_mean_for_T2",
+    "tie_tolerance": 1e-12,
+    "tie_rule": "smaller_C",
+    "test_runs_per_model": 1
+  },
+  "statistics": {
+    "subject_summary": [
+      "mean",
+      "std",
+      "median",
+      "IQR"
+    ],
+    "bootstrap_unit": "subject",
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 20261014,
+    "CI": "95_percentile",
+    "primary_metrics": [
+      "all_trial_BA",
+      "all_trial_accuracy",
+      "all_trial_macro_F1",
+      "coverage"
+    ],
+    "confirmatory_references": [
+      "A-E1-LDA",
+      "B-N1-LDA",
+      "C-E1-N1-FEAT-LDA"
+    ],
+    "confirmatory_pairs": [
+      "C_vs_A",
+      "C_vs_B"
+    ],
+    "families": "four_T1_T2_tests_Holm_alpha0.05",
+    "Wilcoxon": {
+      "alternative": "two-sided",
+      "zero_method": "wilcox",
+      "method": "approx",
+      "all_zero_difference_p": 1
+    },
+    "other_31_structures": "exploratory_all_reported",
+    "target_70_percent": "reference_not_hard_gate",
+    "pair_position_stratification": true
+  },
+  "controls": [
+    "EEG-REF-E1-LDA",
+    "EEG-REF-E2-LDA",
+    "NIRS-REF-LDA",
+    "EOG-E1-LDA",
+    "EOG-E2-LDA"
+  ],
+  "control_additional_reference_window": false,
+  "scope": {
+    "ABC_structures": 34,
+    "outer_instances_both_tasks": 1972,
+    "control_outer_instances": 290,
+    "D_implementation": false,
+    "NN_SNN_implementation": false,
+    "hardware_shortlist_finalized": false,
+    "energy_measured": false
+  },
+  "software_audit_versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "2.2.2",
+    "sklearn": "1.5.1",
+    "mne": "1.13.2"
+  },
+  "numeric_reference_dtype": "float64",
+  "implementation_authorized": true,
+  "freeze_date_local": "2026-10-14 Asia/Shanghai",
+  "freeze_addendum_path": "D:\\EEG_fNIRS_Efficiency_Project\\协作记录\\2026-10-14_员工6号_TRAIN-01_冻结登记.md",
+  "base_parameter_sha256": "843ba716189f85e735a1da848c382c2418413aebb11d9675f60f9b56a90a137f",
+  "review_receipt_sha256": "122b02c61fe0f54713cab267086c9afc7579e89109ae06d3e84de2e991d5a10d",
+  "outputs": {
+    "trial_format": "CSV",
+    "config_inner_scores_model_parameters_format": "JSON",
+    "DEC_extra_fields": [
+      "distance_eeg",
+      "distance_nirs"
+    ],
+    "DEC_existing_fused_score": "0.5*(distance_eeg+distance_nirs)",
+    "rejected_trial_score_fields": "empty_with_reject_reason",
+    "nirs_diagnostics_format": "CSV",
+    "nirs_diagnostics_unit": "subject_original_session_physical_channel_all_3132_records",
+    "nirs_diagnostic_metric": "population_std_of_finite_adjacent_natural_OD_differences_each_wavelength / finite_median_of_72_column_std_metrics_then_physical_channel_max",
+    "nirs_diagnostic_inputs": "raw_positive_finite_intensity_and_first10_I0_before_formal_LP",
+    "nirs_diagnostic_fields": [
+      "subject",
+      "original_session",
+      "physical_channel_name",
+      "od_diff_std_760",
+      "od_diff_std_850",
+      "valid_diff_count_760",
+      "valid_diff_count_850",
+      "session_median_72_columns",
+      "noise_ratio_760",
+      "noise_ratio_850",
+      "noise_ratio_physical_max",
+      "has_nonpositive",
+      "unavailable_reason"
+    ],
+    "nirs_diagnostic_used_for_quality_features_or_selection": false
+  },
+  "known_diagnostic_counts": {
+    "total_physical_channel_session_records": 3132,
+    "noise_ratio_gt10_total": 61,
+    "noise_ratio_gt10_and_nonpositive": 6,
+    "noise_ratio_gt10_without_nonpositive": 55,
+    "interpretation": "OD_first_difference_fluctuation_proxy_not_proven_noise_source_or_all_final_accepted_channels"
+  },
+  "this_round_delivery": {
+    "required_groups": [
+      "A",
+      "B",
+      "C",
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "total_candidate_support": 76,
+    "ABC_protocol_frozen": true,
+    "D_protocol_pass": false,
+    "D_protocol_author": "user_and_Claude",
+    "D42_code_required_this_round_after_review": true
+  }
+}

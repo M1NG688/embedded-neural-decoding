@@ -1,0 +1,179 @@
+{
+  "build_id": "1abbde762f9e7954",
+  "summaries": {
+    "DA": {
+      "fit_n": 3,
+      "holdout_n": 2,
+      "residual_df": 1,
+      "intercept_ms": 1.415349369944686,
+      "slope_ms_per_million": 71.61175140290699,
+      "coefficient_delta_vs_D0": [
+        -0.294650630055314,
+        -0.08824859709301336
+      ],
+      "holdout_median_abs_error_ms": 3.120892663957193,
+      "holdout_max_abs_error_ms": 5.54024049064094,
+      "holdout_D0_median_abs_error_ms": 3.3009844000000044,
+      "holdout_D0_max_abs_error_ms": 5.050623999999971,
+      "all_holdouts_within": true
+    },
+    "DB": {
+      "fit_n": 3,
+      "holdout_n": 2,
+      "residual_df": 1,
+      "intercept_ms": 1.017557800311371,
+      "slope_ms_per_million": 71.71331317739075,
+      "coefficient_delta_vs_D0": [
+        -0.692442199688629,
+        0.013313177390742226
+      ],
+      "holdout_median_abs_error_ms": 2.763696897063923,
+      "holdout_max_abs_error_ms": 4.7574796848192875,
+      "holdout_D0_median_abs_error_ms": 2.7390843999999532,
+      "holdout_D0_max_abs_error_ms": 4.094023999999962,
+      "all_holdouts_within": true
+    }
+  },
+  "conditions": [
+    {
+      "name": "DA/T2_s01/A-E1-LDA",
+      "dataset": "DA",
+      "route": "A-E1-LDA",
+      "use": "fit",
+      "mult": 90,
+      "median_ms": 0.032,
+      "trials": 20,
+      "d0_prediction_ms": 1.716453,
+      "d0_abs_error_ms": 1.684453
+    },
+    {
+      "name": "DA/T2_s04/R1-A",
+      "dataset": "DA",
+      "route": "R1-A",
+      "use": "holdout",
+      "mult": 6290744,
+      "median_ms": 451.205,
+      "trials": 20,
+      "d0_prediction_ms": 452.7563448,
+      "d0_abs_error_ms": 1.551344800000038,
+      "prediction_ms": 451.90654483727343,
+      "prediction_interval95_ms": [
+        421.24964926444034,
+        482.5634404101065
+      ],
+      "absolute_error_ms": 0.7015448372734454,
+      "within": true
+    },
+    {
+      "name": "DA/T2_s08/R1-A",
+      "dataset": "DA",
+      "route": "R1-A",
+      "use": "fit",
+      "mult": 12613488,
+      "median_ms": 904.556,
+      "trials": 20,
+      "d0_prediction_ms": 906.0970896000001,
+      "d0_abs_error_ms": 1.5410896000000776
+    },
+    {
+      "name": "DA/T2_s05/S3-A",
+      "dataset": "DA",
+      "route": "S3-A",
+      "use": "fit",
+      "mult": 1104128,
+      "median_ms": 82.007,
+      "trials": 20,
+      "d0_prediction_ms": 80.8759776,
+      "d0_abs_error_ms": 1.1310224000000062
+    },
+    {
+      "name": "DA/T2_s20/S3-A",
+      "dataset": "DA",
+      "route": "S3-A",
+      "use": "holdout",
+      "mult": 2209280,
+      "median_ms": 165.166,
+      "trials": 20,
+      "d0_prediction_ms": 160.11537600000003,
+      "d0_abs_error_ms": 5.050623999999971,
+      "prediction_ms": 159.62575950935906,
+      "prediction_interval95_ms": [
+        128.66706817639687,
+        190.58445084232125
+      ],
+      "absolute_error_ms": 5.54024049064094,
+      "within": true
+    },
+    {
+      "name": "DB/T2_s01/A-E1-LDA",
+      "dataset": "DB",
+      "route": "A-E1-LDA",
+      "use": "fit",
+      "mult": 84,
+      "median_ms": 0.03,
+      "trials": 20,
+      "d0_prediction_ms": 1.7160228,
+      "d0_abs_error_ms": 1.6860228
+    },
+    {
+      "name": "DB/T2_s04/R1-A",
+      "dataset": "DB",
+      "route": "R1-A",
+      "use": "holdout",
+      "mult": 5874744,
+      "median_ms": 421.545,
+      "trials": 20,
+      "d0_prediction_ms": 422.92914479999996,
+      "d0_abs_error_ms": 1.3841447999999446,
+      "prediction_ms": 422.3149141093086,
+      "prediction_interval95_ms": [
+        400.3338615502408,
+        444.29596666837637
+      ],
+      "absolute_error_ms": 0.7699141093085586,
+      "within": true
+    },
+    {
+      "name": "DB/T2_s08/R1-A",
+      "dataset": "DB",
+      "route": "R1-A",
+      "use": "fit",
+      "mult": 11781488,
+      "median_ms": 845.806,
+      "trials": 20,
+      "d0_prediction_ms": 846.4426896,
+      "d0_abs_error_ms": 0.6366895999999542
+    },
+    {
+      "name": "DB/T2_s05/S3-A",
+      "dataset": "DB",
+      "route": "S3-A",
+      "use": "fit",
+      "mult": 1088128,
+      "median_ms": 80.1455,
+      "trials": 20,
+      "d0_prediction_ms": 79.7287776,
+      "d0_abs_error_ms": 0.4167223999999976
+    },
+    {
+      "name": "DB/T2_s20/S3-A",
+      "dataset": "DB",
+      "route": "S3-A",
+      "use": "holdout",
+      "mult": 2177280,
+      "median_ms": 161.915,
+      "trials": 20,
+      "d0_prediction_ms": 157.82097600000003,
+      "d0_abs_error_ms": 4.094023999999962,
+      "prediction_ms": 157.1575203151807,
+      "prediction_interval95_ms": [
+        134.99163253016732,
+        179.3234081001941
+      ],
+      "absolute_error_ms": 4.7574796848192875,
+      "within": true
+    }
+  ],
+  "supported": true,
+  "board_report_sha256": "25919323d5971f97662f651b5f71b0aaece957dba237cebe53b193c17a73e7ad"
+}

@@ -1,0 +1,296 @@
+{
+  "protocol": "SNN-01 v1.3",
+  "status": "FROZEN (user approved 2026-10-21 after reviewer PASS of v1.3 revision)",
+  "date": "2026-10-21",
+  "inherits": {
+    "frontend": "TRAIN-01 v1.0 + F01 (params SHA-256 0fe3e00b...)",
+    "inputs_splits_stats_runtime": "DL-01 v1.1 (fe53fec1...), A1 v1.1 (53e16c5e...), S1 v1.0 (de176dfd...) except where overridden here",
+    "eeg_input": "DL-01 3.1: base-filtered EEG decimated to 100 Hz (even indices), task window divided by per-trial reference-window population std (floor 1e-6), 30x1000",
+    "nirs_input": "DL-01 3.2: q = conc minus this trial's reference-window mean; z = (q - mu_train)/sigma_train per row (training part of this fit only, accepted trials, valid values, ddof=0, floor 1e-6; inactive rows)"
+  },
+  "encoder": {
+    "type": "UP_DOWN_level_crossing",
+    "rule": "per channel reference r; if x[t]-r>=theta: UP, r+=theta; elif r-x[t]>=theta: DOWN, r-=theta; at most one spike per channel per sample",
+    "r_init": {
+      "EEG_task": "x[first sample of task window], no spike at first sample",
+      "EOG": "same as EEG_task",
+      "NIRS_task": "per row r0 = -mu_train/sigma_train (physiological baseline q=0 in standardized coordinates); fitted from the training part of the current fit only",
+      "EEG_REF": "first sample of reference window, no spike",
+      "NIRS_REF": "first sample of reference window, no spike"
+    },
+    "inputs": {
+      "S-A": 60,
+      "S-B": 144,
+      "S-C": [
+        60,
+        144
+      ],
+      "S-EOG": 4,
+      "S-EEG-REF": 60,
+      "S-NIRS-REF": 144
+    },
+    "diagnostics_only": [
+      "mean spikes per channel per trial on training part",
+      "fraction of zero-spike trials"
+    ],
+    "disabled_paths": "encoder disabled (no spikes for the whole window) for channels invalid in that trial (both HbO/HbR of an invalid NIRS physical channel; invalid EEG electrodes) and for training-inactive NIRS rows",
+    "steps": {
+      "S-A": 1000,
+      "S-B": 100,
+      "S-C": {
+        "main": 1000,
+        "nirs": 100
+      },
+      "S-EOG": 1000,
+      "S-EEG-REF": 300,
+      "S-NIRS-REF": 30
+    },
+    "constant_and_zero_rules": "valid path with q==0 throughout (correct r0) emits no spikes; valid nonzero constant q emits initial catch-up spikes until residual < theta (continues if not caught up within window); a return to q=0 after deviation may emit spikes; inactive/invalid paths always disabled regardless of value",
+    "EEG_REF_scaling": "S-EEG-REF: per trial, each valid electrode's reference window divided by its own population std (ddof=0, floor 1e-6); invalid electrodes set to 0 and disabled. Removes the reference-window amplitude scale and starting level; not an exhaustive removal of all reference-window information"
+  },
+  "neuron_PLIF": {
+    "charge": "H[t]=V[t-1]+k(a)*(-V[t-1]+I[t])",
+    "k": "sigmoid(a)",
+    "a_init": "-ln(tau0-1)",
+    "v_th": 1.0,
+    "v_reset": 0.0,
+    "reset": "hard",
+    "detach_reset": true,
+    "surrogate_derivative": "1/(1+(pi*x)^2)",
+    "a_per_layer": true,
+    "v_init_per_trial": 0.0,
+    "heaviside_at_zero": 1,
+    "smooth_surrogate": "sigma(x)=atan(pi*x)/pi+1/2",
+    "tau0_meaning": "discrete step parameter k=1/tau0; ms values are step*sample-interval conversions only",
+    "finite_checks": "k(a) finite in (0,1), states finite, every step; else stop and report"
+  },
+  "readout_LI": {
+    "neurons": 2,
+    "update": "U[t]=U[t-1]+k(a_o)*(-U[t-1]+W_out*s_h[t]+b_o)",
+    "tau0_out_steps": 10,
+    "a_o_learnable": true,
+    "logits": "time average of U over the window",
+    "decision": "score = logit_MA - logit_BL; score>0 => MA",
+    "probability_for_DEC": "softmax of time-averaged two-class scores"
+  },
+  "network": {
+    "S-A": {
+      "hidden": 64,
+      "recurrent": true,
+      "clock_hz": 100,
+      "steps": 1000
+    },
+    "S-B": {
+      "hidden": 32,
+      "recurrent": true,
+      "clock_hz": 10,
+      "steps": 100
+    },
+    "S-C": {
+      "eeg_branch": "step t uses 100 Hz sample n0'+t (t=0..999)",
+      "nirs_branch": "executes its step m=t/10 only when t mod 10 == 0 (t=0,10,...,990), using 10 Hz sample m0+m; otherwise state held, no leak, readout receives zeros (not repeated spikes)",
+      "per_step_order": [
+        "EEG branch encode+update -> s_A[t]",
+        "if t mod 10==0: NIRS branch encode+update -> s_B[m], else NIRS readout input = 0",
+        "shared LI: U[t]=U[t-1]+k(a_o)(-U[t-1]+W_out_A d(s_A[t])+W_out_B d(nirs_out[t])+b_o)",
+        "scores = mean of U over 1000 main steps"
+      ],
+      "coverage": "EEG last sample t=999 (9.99 s); NIRS last sample m=99 at t=990 (9.9 s); both exactly [0,10)",
+      "loss": "CE + lambda_A*r_A + lambda_B*r_B; r_A = mean pre-dropout EEG hidden spikes over (batch x 64 x 1000); r_B = mean over (batch x 32 x 100 executed updates)",
+      "inherits": "hyperparameters only (theta, tau0, lambda per branch) from same-outer-fold S-A and S-B selections; NO weights or standardization constants",
+      "fit_isolation": "every S-C fit initialized from scratch; NIRS mu/sigma/r0 refit on that fit's own training part (C acceptance set)",
+      "search": "checkpoints only (T1: 4 inner + 1 final; T2: 2 + 1)",
+      "two_stage_note": "inner scores are tuning scores, optimistic, not unbiased estimates"
+    },
+    "S-C-DEC": "no training; mean of S-A and S-B MA probabilities, C acceptance",
+    "hidden_dropout": {
+      "keep_prob": 0.8,
+      "mask": "per trial, shared across all time steps",
+      "scaling": "inverted (divide by 0.8)",
+      "applied_to": "the same masked hidden spikes feed both recurrent feedback and readout",
+      "rate_penalty_on": "pre-dropout binary spikes",
+      "inference": "off (binary spikes)",
+      "operation_counts": "inference mode only"
+    },
+    "batchnorm": false,
+    "bias": {
+      "hidden": true,
+      "readout": true
+    },
+    "per_trial_reset": "encoder r=r0, PLIF V=0, previous hidden spikes=0, LI U=0; no state carried across trials",
+    "step_order": "encode s_in[t] -> hidden I=W_in s_in[t]+W_rec d(s_h[t-1])+b -> PLIF -> s_h[t] -> LI U[t] with W_out d(s_h[t]) -> scores=mean_t U",
+    "init": "PyTorch 2.6.0 nn.Linear defaults for W_in, W_rec, W_out and biases"
+  },
+  "candidates": {
+    "order": "theta fastest, then tau0, then lambda; index from 0",
+    "S-A": {
+      "theta_ref_std": [
+        0.5,
+        1.0
+      ],
+      "tau0_steps": [
+        2,
+        8
+      ],
+      "lambda_rate": [
+        0,
+        1
+      ]
+    },
+    "S-B": {
+      "theta_std_units": [
+        0.25,
+        0.5
+      ],
+      "tau0_steps": [
+        2,
+        8
+      ],
+      "lambda_rate": [
+        0,
+        1
+      ]
+    },
+    "loss": "S-A/S-B: CE + lambda * r, r = mean pre-dropout hidden spikes over (batch x H x T)",
+    "controls_fixed": {
+      "S-EOG": {
+        "theta": 1.0
+      },
+      "S-EEG-REF": {
+        "theta": 1.0
+      },
+      "S-NIRS-REF": {
+        "theta": 0.5,
+        "input": "as R1-NIRS-REF, standardized on training reference windows",
+        "limitation": "first-sample start removes window offset; low control score cannot rule out reference-level residual"
+      },
+      "all": {
+        "tau0_steps": 2,
+        "lambda_rate": 0,
+        "epochs": "E_max/2",
+        "search": false
+      }
+    }
+  },
+  "training": {
+    "optimizer": "Adam lr=1e-3 betas=(0.9,0.999) eps=1e-8 wd=0",
+    "batch": "<=32, keep tail batch, seeded shuffle",
+    "E_max_and_checkpoint": "per budget ladder (section 8)",
+    "seed_formula": "as DL-01: 20261015 + 1e7*struct_id + 1e5*task + 1000*outer + 10*cand + inner",
+    "structure_ids": {
+      "S-A": 15,
+      "S-B": 16,
+      "S-C": 17,
+      "S-EEG-REF": 18,
+      "S-NIRS-REF": 19,
+      "S-EOG": 20
+    },
+    "determinism": "as DL-01 5.4 (float32, no AMP, TF32 off, deterministic algorithms)",
+    "recurrent_spike_gradient": "stop: in I[t]=W_in*s_in[t]+b+R*d(s[t-1]), s[t-1] is treated as a constant in backpropagation (forward unchanged); R still receives dL/dR = sum_t gI[t]^T d(s[t-1]); temporal gradient flows only through the membrane path gV[t-1]=(1-k)*gH[t]; biased training approximation, not numerically equivalent to full BPTT and not a reproduction of e-prop",
+    "grad_clip_global_l2": 1.0,
+    "grad_clip_rule": "before each Adam step, global L2 norm over all parameter gradients computed in float64; if norm > 1.0 scale all gradients by 1.0/norm; non-finite norm => stop and report; per fit record steps, clipped steps, max pre-clip norm",
+    "nonfinite": "stop and report: loss, gradients, parameters, Adam state, k in (0,1), and internal forward states (input drive, recurrent input, charged membrane, readout inputs, logits) in both training and inference"
+  },
+  "selection": {
+    "score": "inner all-trial BA (T1: per-group subject mean, then mean of 4 groups; T2: mean of 2 directions)",
+    "cost_c": "per trial, inference mode: AC + U. AC = executed synaptic accumulations: each nonzero input spike x H; each hidden spike at step t x H recurrent only if t+1<T; each hidden spike x 2 readout; S-C per branch with its own H and executed steps. U = executed PLIF neuron updates + LI neuron updates, 1 composite unit each (S-A 64*1000+2*1000; S-B 32*100+2*100; S-C 64*1000+32*100+2*1000). Encoder ops intentionally excluded from the selection score (c is an engineering proxy for the fixed network part); encoder compares/add-sub vary with theta and data and are reported separately as executed; c is not full decoding cost or energy.",
+    "cost_average": "over all accepted validation trials of the structure within each inner group, then equal-weight mean over inner groups; same validation acceptance set for all candidates",
+    "steps": [
+      "B* = max inner BA",
+      "shortlist: inner BA >= B* - 0.01 - 1e-9",
+      "min c; equal if |c1-c2| <= 1e-9*max(1,|c1|,|c2|)",
+      "ties: larger lambda, larger theta, fewer epochs, smaller candidate index"
+    ],
+    "tolerance": 0.01,
+    "user_confirmed": "2026-10-21",
+    "not_energy": true,
+    "logical_AC_note": "AC counts logical event-driven accumulations; not GPU instruction counts if dense matmul is used"
+  },
+  "budget_ladder": {
+    "target": "about 2 days on local RTX 4070 laptop, decided only from synthetic timing",
+    "steps": [
+      "1: E_max=300, checkpoint every 25",
+      "2: E_max=150, checkpoint every 15",
+      "3: cloud compute with step 1 (multi-GPU scheduler requires separate code review)"
+    ],
+    "removed_in_v1.1": "v1.0 step 3 (S-A 50 Hz two-sample steps) removed per review R4; exceeding budget goes to cloud",
+    "registration": "chosen E_max/C registered before real training, in run identity, same for all main models and controls"
+  },
+  "statistics": {
+    "target": "mean over 29 subjects of d_i = BA_S,i - BA_R1,i (subject-level all-trial BA)",
+    "confirmatory_family": [
+      "T1: S-A vs R1-A",
+      "T1: S-B vs R1-B",
+      "T1: S-C vs R1-C-FEAT",
+      "T2: S-A vs R1-A",
+      "T2: S-B vs R1-B",
+      "T2: S-C vs R1-C-FEAT"
+    ],
+    "type": "non-inferiority on the mean",
+    "delta": 0.03,
+    "primary_test": "one-sided paired t: t=(mean(d)+0.03)/(sd(d)/sqrt(29)), df=28, p=P(T28>=t); Holm over 6; non-inferior iff Holm p<0.05",
+    "interval": "one-sided 95% t lower bound mean(d)-t(0.95,28)*sd/sqrt(29), labelled unadjusted, descriptive",
+    "degenerate": "if sd(d)==0: p=0 if mean(d)>-0.03 else 1",
+    "assumptions": "independent subjects; approx normal sampling distribution of mean(d) (n=29, CLT); no data-dependent switching",
+    "descriptive_not_equivalent": [
+      "paired bootstrap one-sided 95% percentile lower bound of mean(d): 10000 resamples by subject, seed 20261021, 5% quantile",
+      "one-sided Wilcoxon on d+0.03 (zero_method='wilcox', method='approx'), location not mean"
+    ],
+    "R1_source": "results/DL_正式_合并_20261020_01/subject_metrics.csv (SHA-256 aea5df9d...)",
+    "pairing": "unique (task, subject, config); reject duplicates/missing/non-finite; subjects exactly 1-29",
+    "disclosure": "delta set after R1 results known; S results not yet observed",
+    "not_inferior_fail": "failure to show non-inferiority is not proof of inferiority",
+    "exploratory": [
+      "S vs phase-1 references",
+      "S-C-DEC vs S-C",
+      "S vs routes 2/3 same group",
+      "controls",
+      "pair-position strata",
+      "per-candidate spike statistics"
+    ],
+    "sd": "sample standard deviation ddof=1; all-equal differences handled by explicit branch"
+  },
+  "operation_counts": [
+    "encoder compares/add-sub (executed)",
+    "synaptic accumulations by layer (executed; last step no recurrent; S-C per branch)",
+    "PLIF updates (leak multiply + adds) and LI updates",
+    "readout averaging adds",
+    "firing rate per layer",
+    "learned tau",
+    "zero-spike trial fraction"
+  ],
+  "no_energy_conversion": true,
+  "deployment_models": [
+    "S-A",
+    "S-B",
+    "S-C"
+  ],
+  "revision": "v1.1 per 协作记录/2026-10-21_员工6号_SNN-01_v1.0_审核.md R1-R6; v1.2 per 2026-10-21_员工6号_SNN-01_v1.1_复核.md R1-F1, R5-F1; v1.3 per 2026-10-21_Claude 端到端自检发现梯度爆炸 + 员工6号 SNN-CODE-01 审核 (v1.3 PASS): recurrent spike stop-gradient, global grad clip 1.0, S-EEG-REF scaling registered, budget E300/25 registered, implementation conventions, extended finite checks, operation count definitions",
+  "supersedes": {
+    "v1.2_params_sha256": "97f687832af1fb48553b6bfb7138b3734a81baf799684fa837d602a714e1ce6f"
+  },
+  "budget_registered": {
+    "max_epochs": 300,
+    "checkpoint_every": 25,
+    "controls_epochs": 150,
+    "estimate_hours": 31.29,
+    "note": "synthetic-input timing plus scheduling-model estimate, not an upper bound or real duration; record 协作记录/2026-10-21_Claude_SNN-01_算力预算登记.md",
+    "cloud": "not yet cleared; requires adaptation diff and cloud self-checks; E300/25 fixed; no cross-machine bitwise identity promised"
+  },
+  "implementation_conventions": {
+    "device": "CPU; recurrent PLIF loop as numba-compiled fused kernel (event-driven forward, batched backward); determinism checked on CPU within the same recorded environment",
+    "li_readout": "closed-form window mean, weights w_j=(1-(1-k_o)^(T-j))/T, algebraically equal to the stepwise recurrence; readout bias only on the main-clock branch",
+    "data_pool": "read-only memory-mapped .npy copies of pool.npz, content verified against pool.npz at creation and per-array hashes bound into the run identity",
+    "outer_test_isolation_selfcheck": "accept: test input spikes change while inner scores, selection, training standardization and final weights are unchanged; prediction change is diagnostic only"
+  },
+  "operation_counts_definition": {
+    "basis": "logical counts of the frozen stepwise event-driven algorithm in inference mode; not desktop instruction counts and not energy",
+    "AC": "as selection.cost_c",
+    "U": "as selection.cost_c",
+    "plif_per_neuron_update": "input bias add 1; leak: 1 multiply (k*(I-V)) and 2 adds/subs (I-V, V+...); threshold compare 1",
+    "li_per_neuron_step": "bias add 1; 1 multiply and 2 adds/subs",
+    "window_average": "per output neuron T_main-1 adds and 1 multiply (x 1/T)",
+    "zero_spike_trial_fraction": "per branch, over accepted test trials (denominator = accepted test trials; NA if none), for encoder input spikes and for hidden spikes",
+    "rejected_trials": "counts left empty, not treated as zero-cost observations"
+  }
+}

@@ -1,0 +1,1352 @@
+{
+  "document": "ML-01 v1.0 candidate catalogue",
+  "date": "2026-10-14",
+  "total": 76,
+  "group_counts": {
+    "A": 4,
+    "B": 6,
+    "D1": 6,
+    "C": 24,
+    "D3": 24,
+    "D2": 12
+  },
+  "outer_evaluation_instances_if_all_both_tasks": 4408,
+  "scope": "结构候选目录，非运行授权；超参数、内层拟合、生成器/对照另计",
+  "features": {
+    "E1": "对数频带功率",
+    "E2": "RMS＋峰峰值",
+    "N1": "均值＋斜率",
+    "N2": "窗内最大值＋方差＋超额峰度＋偏度",
+    "N3": "固定HRF模板幅度系数＋均值"
+  },
+  "candidates": [
+    {
+      "id": "A-E1-LDA",
+      "group": "A",
+      "eeg_features": "E1",
+      "nirs_features": null,
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "A-E1-SVM",
+      "group": "A",
+      "eeg_features": "E1",
+      "nirs_features": null,
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "A-E2-LDA",
+      "group": "A",
+      "eeg_features": "E2",
+      "nirs_features": null,
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "A-E2-SVM",
+      "group": "A",
+      "eeg_features": "E2",
+      "nirs_features": null,
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "B-N1-LDA",
+      "group": "B",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "B-N1-SVM",
+      "group": "B",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "B-N2-LDA",
+      "group": "B",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "B-N2-SVM",
+      "group": "B",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "B-N3-LDA",
+      "group": "B",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "B-N3-SVM",
+      "group": "B",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N1-DEC-LDA",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N1-DEC-SVM",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N1-FEAT-LDA",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N1-FEAT-SVM",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N2-DEC-LDA",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N2-DEC-SVM",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N2-FEAT-LDA",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N2-FEAT-SVM",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N3-DEC-LDA",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N3-DEC-SVM",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N3-FEAT-LDA",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E1-N3-FEAT-SVM",
+      "group": "C",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N1-DEC-LDA",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N1-DEC-SVM",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N1-FEAT-LDA",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N1-FEAT-SVM",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N2-DEC-LDA",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N2-DEC-SVM",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N2-FEAT-LDA",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N2-FEAT-SVM",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N3-DEC-LDA",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N3-DEC-SVM",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N3-FEAT-LDA",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "C-E2-N3-FEAT-SVM",
+      "group": "C",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": false,
+      "same_N_group_on_both_sources": null,
+      "status": "framework_review_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D1-N1-LDA",
+      "group": "D1",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D1-N1-SVM",
+      "group": "D1",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D1-N2-LDA",
+      "group": "D1",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D1-N2-SVM",
+      "group": "D1",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D1-N3-LDA",
+      "group": "D1",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": null,
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D1-N3-SVM",
+      "group": "D1",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": null,
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N1-DEC-LDA",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N1-DEC-SVM",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N1-FEAT-LDA",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N1-FEAT-SVM",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N2-DEC-LDA",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N2-DEC-SVM",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N2-FEAT-LDA",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N2-FEAT-SVM",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N3-DEC-LDA",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N3-DEC-SVM",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N3-FEAT-LDA",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D2-N3-FEAT-SVM",
+      "group": "D2",
+      "eeg_features": null,
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG",
+        "real_fNIRS"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": true,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N1-DEC-LDA",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N1-DEC-SVM",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N1-FEAT-LDA",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N1-FEAT-SVM",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N2-DEC-LDA",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N2-DEC-SVM",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N2-FEAT-LDA",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N2-FEAT-SVM",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N3-DEC-LDA",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N3-DEC-SVM",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N3-FEAT-LDA",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E1-N3-FEAT-SVM",
+      "group": "D3",
+      "eeg_features": "E1",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N1-DEC-LDA",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N1-DEC-SVM",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N1-FEAT-LDA",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N1-FEAT-SVM",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N1",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N2-DEC-LDA",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N2-DEC-SVM",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N2-FEAT-LDA",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N2-FEAT-SVM",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N2",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N3-DEC-LDA",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "LDA",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N3-DEC-SVM",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "DEC",
+      "classifier_family": "SVM",
+      "heads_same_family": true,
+      "classifier_heads": 2,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N3-FEAT-LDA",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "LDA",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    },
+    {
+      "id": "D3-E2-N3-FEAT-SVM",
+      "group": "D3",
+      "eeg_features": "E2",
+      "nirs_features": "N3",
+      "fusion": "FEAT",
+      "classifier_family": "SVM",
+      "heads_same_family": null,
+      "classifier_heads": 1,
+      "physical_inputs": [
+        "real_EEG"
+      ],
+      "generator_required": true,
+      "same_N_group_on_both_sources": null,
+      "status": "postponed_generator_pending",
+      "run_authorized": false
+    }
+  ]
+}

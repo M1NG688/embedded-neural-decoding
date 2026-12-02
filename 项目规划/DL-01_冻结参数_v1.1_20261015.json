@@ -1,0 +1,468 @@
+{
+  "protocol": "DL-01 v1.1",
+  "scope": "phase2_deep_learning_common_part_and_route1; groups A_B_C_only; no_SNN",
+  "date": "2026-10-15",
+  "depends_on": "TRAIN-01 v1.0 + F01 (params sha256 0fe3e00bc0d09cf7b668c09714e9488aea448e2e73634414ef2ab9042d0d421a)",
+  "data": {
+    "subjects": 29,
+    "original_sessions": [
+      2,
+      4,
+      6
+    ],
+    "trials_per_subject": 60,
+    "motor_imagery_sessions_used": false,
+    "augmentation": false,
+    "pretraining": false
+  },
+  "eeg_input": {
+    "frontend": "TRAIN-01_F01_base_filter_200Hz_HP1_notch50_LP40_causal",
+    "decimation": "keep_even_indices_of_full_session_200Hz_to_100Hz_counted_as_model_first_layer",
+    "onset_index_100Hz": "ceil(t_ms*100/1000-1e-9)",
+    "reference_window_samples_100Hz": [
+      -500,
+      -200
+    ],
+    "baseline_correction": "divide_task_window_by_population_std_of_reference_window_per_channel_floor_1e-6_uV",
+    "task_window_samples_100Hz": [
+      0,
+      1000
+    ],
+    "channels": "30_scalp_EOG_excluded",
+    "invalid_channel": "zero_row",
+    "training_side_fit": "none_baseline_uses_only_same_trial_reference_window",
+    "masking": "invalid_rows_assigned_zero_by_mask_before_any_arithmetic_nonfinite_valid_input_is_error",
+    "decimation_aliasing_note": "frontend_LP40_order4_not_ideal_antialias_gain_55Hz_0.1447_60Hz_0.0772_fold_to_45_40Hz_recorded_as_limitation_no_extra_filter"
+  },
+  "fnirs_input": {
+    "signal": "TRAIN-01_HbO_HbR_after_0.2Hz_LP_task_window_minus_reference_mean",
+    "shape": [
+      72,
+      100
+    ],
+    "order": "36_HbO_then_36_HbR_frozen_channel_map_order",
+    "standardization": {
+      "fit_set": "current_training_part_accepted_trials_of_this_structure_valid_values_only_inner_uses_inner_training_part_never_all_29",
+      "std": "population_ddof0_floor_1e-6_uM_floor_hits_recorded_separate_from_quality_gates",
+      "zero_valid_training_values": "inactive_mean0_scale1_row_always_zero_in_train_val_test_not_recovered_from_val_test",
+      "saved": [
+        "valid_count",
+        "inactive",
+        "floor_hit",
+        "mean",
+        "scale"
+      ]
+    },
+    "invalid_channel": "assigned_zero_by_mask_before_arithmetic_inactive_rows_zero_nonfinite_valid_input_is_error"
+  },
+  "route1": {
+    "backbone": "EEGNet_Lawhern2018_temporal_depthwise_spatial_separable_dense",
+    "eeg_branch": {
+      "temporal_kernel": 50,
+      "spatial_kernel_rows": 30,
+      "pool1": 4,
+      "separable_kernel": 16,
+      "pool2": 8,
+      "flatten_len": 31
+    },
+    "fnirs_branch": {
+      "temporal_kernel_candidates": [
+        15,
+        25,
+        35
+      ],
+      "spatial_kernel_rows": 72,
+      "pool1": 2,
+      "separable_kernel": 8,
+      "pool2": 4,
+      "flatten_len": 12
+    },
+    "max_norm": {
+      "depthwise_spatial": 1.0,
+      "dense": 0.25
+    },
+    "activation": "ELU",
+    "even_kernel_padding": "left_floor((k-1)/2)_right_ceil((k-1)/2)",
+    "structures": {
+      "R1-A": "eeg_branch",
+      "R1-B": "fnirs_branch",
+      "R1-C-FEAT": "concat_flattened_eeg_then_fnirs_dense_joint_training_shared_F1_D_F2_p",
+      "R1-C-DEC": "mean_softmax_p_MA_of_final_R1-A_and_R1-B_models_threshold_0.5_no_extra_training;acceptance_C_intersection;save_both_p_and_mean;score_for_stats=p_mean-0.5;A_B_trained_on_own_acceptance_sets_differs_from_C-FEAT"
+    },
+    "layer_settings": {
+      "framework": "PyTorch_2.6.0",
+      "conv_bias": false,
+      "linear_bias": true,
+      "batchnorm2d": {
+        "eps": 1e-05,
+        "momentum": 0.1,
+        "affine": true,
+        "track_running_stats": true
+      },
+      "elu_alpha": 1.0,
+      "max_norm": "torch.renorm_dim0_after_each_optimizer_step_depthwise_spatial_each_output_kernel_L2<=1_dense_each_class_input_vector_L2<=0.25",
+      "precision": "float32_no_AMP_allow_tf32_false_cuda_matmul_and_cudnn_set_float32_matmul_precision_highest"
+    }
+  },
+  "training": {
+    "loss": "cross_entropy_equal_class_weight",
+    "optimizer": {
+      "name": "Adam",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0
+    },
+    "batch_size": 32,
+    "drop_last": false,
+    "max_epochs": 300,
+    "checkpoint_every": 25,
+    "init": "PyTorch_2.6.0_default",
+    "nonfinite": "stop_and_report",
+    "device": "GPU_RTX4070_deterministic",
+    "determinism": {
+      "use_deterministic_algorithms": true,
+      "warn_only": false,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "set_env_before_cuda_init": true,
+      "cudnn_benchmark": false
+    },
+    "seed": "20261015 + 1e7*structure_id + 1e5*task_id + 1000*outer_subject + 10*candidate_index + inner_index(final=0)",
+    "batch_rule": "batch_size_cap_32_keep_tail_batch_each_epoch_visits_all_accepted_trials_once_no_duplication_no_skipping",
+    "min_optimizer_updates_per_epoch": 1,
+    "per_fit_rng": "reset_python_random_numpy_torch_cpu_cuda_with_fit_seed_before_model_init;new_model_optimizer_bn_state_per_fit;dataloader_shuffle_by_dedicated_torch_Generator_seeded_with_fit_seed;num_workers_0",
+    "structure_ids": {
+      "R1-A": 1,
+      "R1-B": 2,
+      "R1-C-FEAT": 3,
+      "R1-EEG-REF": 4,
+      "R1-NIRS-REF": 5,
+      "R1-EOG": 6
+    },
+    "control_candidate_index": 0,
+    "environment_recorded": [
+      "GPU_name",
+      "driver",
+      "CUDA",
+      "cuDNN",
+      "PyTorch",
+      "NumPy",
+      "SciPy",
+      "scikit-learn"
+    ],
+    "reproducibility_scope": "bitwise_only_within_same_recorded_environment"
+  },
+  "candidates": {
+    "R1-A": {
+      "F1_D_F2": [
+        [
+          4,
+          2,
+          8
+        ],
+        [
+          8,
+          2,
+          16
+        ]
+      ],
+      "dropout": [
+        0.25,
+        0.5
+      ]
+    },
+    "R1-B": {
+      "F1_D_F2": [
+        [
+          4,
+          2,
+          8
+        ],
+        [
+          8,
+          2,
+          16
+        ]
+      ],
+      "dropout": [
+        0.25,
+        0.5
+      ],
+      "Kf": [
+        15,
+        25,
+        35
+      ]
+    },
+    "R1-C-FEAT": {
+      "F1_D_F2": [
+        [
+          4,
+          2,
+          8
+        ],
+        [
+          8,
+          2,
+          16
+        ]
+      ],
+      "dropout": [
+        0.25,
+        0.5
+      ],
+      "Kf": [
+        15,
+        25,
+        35
+      ]
+    },
+    "selection_unit": "candidate_x_checkpoint",
+    "tie_tolerance": 1e-09,
+    "tie_order": [
+      "fewer_parameters",
+      "shorter_Kf",
+      "fewer_epochs",
+      "smaller_dropout"
+    ],
+    "enumeration_R1-A": [
+      {
+        "index": 0,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.25
+      },
+      {
+        "index": 1,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.25
+      },
+      {
+        "index": 2,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.5
+      },
+      {
+        "index": 3,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.5
+      }
+    ],
+    "enumeration_R1-B_and_R1-C-FEAT": [
+      {
+        "index": 0,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.25,
+        "Kf": 15
+      },
+      {
+        "index": 1,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.25,
+        "Kf": 15
+      },
+      {
+        "index": 2,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.5,
+        "Kf": 15
+      },
+      {
+        "index": 3,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.5,
+        "Kf": 15
+      },
+      {
+        "index": 4,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.25,
+        "Kf": 25
+      },
+      {
+        "index": 5,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.25,
+        "Kf": 25
+      },
+      {
+        "index": 6,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.5,
+        "Kf": 25
+      },
+      {
+        "index": 7,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.5,
+        "Kf": 25
+      },
+      {
+        "index": 8,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.25,
+        "Kf": 35
+      },
+      {
+        "index": 9,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.25,
+        "Kf": 35
+      },
+      {
+        "index": 10,
+        "F1_D_F2": [
+          4,
+          2,
+          8
+        ],
+        "dropout": 0.5,
+        "Kf": 35
+      },
+      {
+        "index": 11,
+        "F1_D_F2": [
+          8,
+          2,
+          16
+        ],
+        "dropout": 0.5,
+        "Kf": 35
+      }
+    ]
+  },
+  "controls": {
+    "fixed_setting": {
+      "F1_D_F2": [
+        8,
+        2,
+        16
+      ],
+      "dropout": 0.5,
+      "epochs": 150,
+      "no_inner_search": true
+    },
+    "R1-EEG-REF": "eeg_reference_window_30x300_base_filtered_no_baseline_correction_standardized_with_params_fit_on_training_part_reference_windows_only_same_rules_as_fnirs_pool2_4",
+    "R1-NIRS-REF": "fnirs_reference_window_HbO_HbR_concentration_change_relative_to_session_initial_I0_not_physiological_absolute_not_mean_subtracted_72x30_standardized_with_params_fit_on_training_reference_windows_Kf15_pool1_2_pool2_2",
+    "R1-EOG": "two_EOG_task_window_decimated_baseline_corrected_2x1000",
+    "interpretation": "positive_control_indicates_eog_or_reference_leak_risk;near_chance_only_means_this_fixed_control_detected_none_not_proof_main_net_unaffected"
+  },
+  "statistics": {
+    "confirmatory_family": [
+      "T1: R1-C-FEAT vs R1-A",
+      "T1: R1-C-FEAT vs R1-B",
+      "T1: R1-C-FEAT vs phase1 C-E1-N1-FEAT-LDA",
+      "T2: R1-C-FEAT vs R1-A",
+      "T2: R1-C-FEAT vs R1-B",
+      "T2: R1-C-FEAT vs phase1 C-E1-N1-FEAT-LDA"
+    ],
+    "correction": "Holm_over_6",
+    "phase1_reference_file": "results/ABC_正式_20261014_01/subject_metrics.csv",
+    "phase1_reference_sha256": "56bdd9436504fa2a27d8bc11f47b64876637e3cac99cf310b02893d9a8d4fd8f",
+    "bootstrap_wilcoxon": "as_TRAIN-01",
+    "exploratory": [
+      "R1-C-DEC vs R1-C-FEAT",
+      "R1-A vs phase1 A-E1-LDA",
+      "R1-B vs phase1 B-N1-LDA",
+      "controls",
+      "pair_position_strata"
+    ],
+    "route_or_deployment_selection": "inner_validation_or_prewritten_accuracy_plus_energy_rule_never_test_scores",
+    "pairing": "unique_by_task_subject_config_reject_duplicates_missing_nonfinite_require_exactly_subjects_1_to_29",
+    "family_scope": "these_6_tests_apply_to_route1_only;phase1_ABC_results_known_before_DL_hypotheses_disclose;later_route_tests_declared_exploratory_or_separate_family_before_results",
+    "cross_phase_interpretation": "whole_pipeline_comparison_differences_not_attributable_solely_to_classifier_or_CNN"
+  },
+  "run_volume_estimate_unmeasured": {
+    "T1": 3422,
+    "T2": 1798,
+    "trainings_total": 5220,
+    "C-DEC_extra_fits": 0
+  },
+  "revision_of": {
+    "version": "1.0",
+    "plan_sha256": "c9c1968f669758ebe900f8dfe7b1f325999344be6a63d9dd21c3517fcff5e3f4",
+    "json_sha256": "e01af2f86351010132c67a4fd3f5c105c4e35279590225e9793a51c0128ee400",
+    "review": "协作记录/2026-10-15_员工6号_DL-01_审核.md",
+    "items": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "补充1-5"
+    ]
+  },
+  "resources": {
+    "macs": "network_layers_only",
+    "counted_separately": [
+      "divisions",
+      "std_and_sqrt",
+      "decimation",
+      "memory_access"
+    ],
+    "cpu_single_thread_time_note": "not_representative_of_ESP32-S3_time_or_energy"
+  },
+  "selfcheck_null_tolerance": {
+    "subject_mean_all_trial_BA_range": [
+      0.4,
+      0.6
+    ]
+  }
+}

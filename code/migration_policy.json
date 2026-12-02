@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "candidate": "snn2-deadline-none-0.1.1",
+ "created_at": "2026-11-01",
+ "changed_code_files": [
+  "run_snn2.py",
+  "snn2pipe/config.py",
+  "snn2pipe/__init__.py"
+ ],
+ "allowed_identity_keys": [
+  "code_version",
+  "approval_sha256"
+ ],
+ "forbidden_changes": [
+  "params_sha256",
+  "dl_params_sha256",
+  "cache_arrays_sha256",
+  "cache_builder_code_sha256",
+  "data_files_sha256",
+  "subjects",
+  "tasks",
+  "budget",
+  "budget_file_sha256",
+  "workers",
+  "threads_per_process",
+  "inherit",
+  "reference_trials_sha256",
+  "source_registry_sha256",
+  "dl_models_sha256",
+  "environment"
+ ],
+ "notes": "本文件由候选目录固定，运行时只读；运行程序不得根据现场文件生成或扩充允许差异。迁移清单由 freeze_migration.py 在停机后按本文件与固定快照生成，并由员工6号以 migration_review.json 独立签字。"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "group": "board_replay",
+    "filename": "20261103_formal_batch1_s01_s06_UART.ppk2",
+    "bytes": 596810015,
+    "sha256": "5b2dc57fd9d11db19a36d0206882607f5822b05d7f820f93aa7a92741187064e"
+  },
+  {
+    "group": "board_replay",
+    "filename": "20261103_idle_start_UART.ppk2",
+    "bytes": 8186054,
+    "sha256": "26c3b0d40238220358823be662b9ea3a47f0afb62d983590599220032b9af740"
+  },
+  {
+    "group": "board_replay",
+    "filename": "20261103_pilot_s01_s06_A-E1-LDA_T1_UART.ppk2",
+    "bytes": 49814729,
+    "sha256": "acfd9ea6886d803888bdb97ba8a97da175ceef7dec6ccd85f34205b8313386a0"
+  },
+  {
+    "group": "board_replay",
+    "filename": "20261103_pilot_s01_s06_R1-A_T1_UART.ppk2",
+    "bytes": 46409548,
+    "sha256": "c9def23b24f35bcbd65368ff5ef481c02b3d3b053f6ca1d8dfc1059e084398f0"
+  },
+  {
+    "group": "board_replay",
+    "filename": "20261105_D0_weighted_old25_UART.ppk2",
+    "bytes": 465887647,
+    "sha256": "6af5944d904d983efc55fa8eb45b9e1730679c50b27e7c6c2ec106643d0074f6"
+  },
+  {
+    "group": "board_replay",
+    "filename": "20261105_SNN3_memstruct16_UART.ppk2",
+    "bytes": 200278716,
+    "sha256": "a85b6f5af6dbc17b8a2b71e7a47c47634fa7bd44ae55e90aa0a7780a0c3b6eed"
+  },
+  {
+    "group": "board_replay",
+    "filename": "20261105_SNN3_pilot_realtime6_UART.ppk2",
+    "bytes": 364478305,
+    "sha256": "7ad65eb994ebfc5e347da97dcb8db63e3b91217ee933e57bb7ee8f53b86378df"
+  },
+  {
+    "group": "kernel_waiting_power",
+    "filename": "A_SER128_正式_20261119.ppk2",
+    "bytes": 136815149,
+    "sha256": "2cd624b8a0e9afeec4b3023b92398c6c494bc2dd0f37b1ce2f607e88f51deb85"
+  },
+  {
+    "group": "kernel_waiting_power",
+    "filename": "A_SER32_正式_20261119.ppk2",
+    "bytes": 27422154,
+    "sha256": "1749975e917f2231d662ed5ace68b2fcd1e1e13c73b2fcfa7fe9dbb44e80fb36"
+  },
+  {
+    "group": "kernel_waiting_power",
+    "filename": "A_SER64x17_正式_20261119.ppk2",
+    "bytes": 17491663,
+    "sha256": "02d94a374b3eae1f0851a94c07051cb7dcba6c5f2bfe98a7c3adb20a0bdadc79"
+  },
+  {
+    "group": "kernel_waiting_power",
+    "filename": "C_sleep_power_正式_20261119_第4次.ppk2",
+    "bytes": 34618031,
+    "sha256": "70a3c15b95430e16249c2670f4c05fecfe5a759f0d6031cb53e7619bf9f4409b"
+  }
+]

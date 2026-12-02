@@ -1,0 +1,9 @@
+cff-version: "1.2.0"
+message: "If you use this software, please cite this repository."
+title: "Embedded Neural Decoding"
+type: software
+authors:
+  - family-names: Huang
+    given-names: Yiming
+repository-code: https://github.com/M1NG688/embedded-neural-decoding
+license: MIT

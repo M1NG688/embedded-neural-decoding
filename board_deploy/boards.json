@@ -1,0 +1,59 @@
+{
+ "_说明": "开发板配置。新增开发板时复制一项改写即可；verified=false 表示只是模板、尚未在实物上验证。backend 目前支持 arduino-cli（任何有 Arduino 核心的开发板）。ram_bytes 用来在编译前估算内存是否够用。 marker_pins 依次为模型、EEG 滤波、fNIRS 处理、特征 4 个节点的标记引脚（-1 为不用）；uart 为测能耗时与电脑通信用的普通串口（--data-port uart）。",
+ "esp32s3_n8r8": {
+  "name": "微雪 ESP32-S3-DEV-KIT-N8R8",
+  "backend": "arduino-cli",
+  "core": "esp32:esp32",
+  "core_url": "https://espressif.github.io/arduino-esp32/package_esp32_index_cn.json",
+  "fqbn": "esp32:esp32:esp32s3:FlashSize=8M,PSRAM=opi,PartitionScheme=default_8MB,USBMode=hwcdc,CDCOnBoot=cdc",
+  "serial_baud": 921600,
+  "ram_bytes": 8388608,
+  "verified": false,
+  "notes": "FQBN 与 BoardHello 编译脚本一致；ram_bytes 按 8 MB PSRAM 计；标记引脚 GPIO4–7、串口 GPIO17(TX)/18(RX) 避开了 OPI PSRAM（GPIO35–37）、USB（19/20）、启动脚（0/3/45/46），接线前须对照实物引脚图再确认",
+  "marker_pins": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "uart": {
+   "tx": 17,
+   "rx": 18,
+   "baud": 921600
+  }
+ },
+ "rp2040_pico": {
+  "name": "树莓派 Pico（RP2040，模板）",
+  "backend": "arduino-cli",
+  "core": "rp2040:rp2040",
+  "core_url": "https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json",
+  "fqbn": "rp2040:rp2040:rpipico",
+  "serial_baud": 921600,
+  "ram_bytes": 262144,
+  "verified": false,
+  "notes": "模板；264 KB SRAM，深度模型的输入与临时区约 190 KB，余量较小",
+  "marker_pins": [
+   -1,
+   -1,
+   -1,
+   -1
+  ]
+ },
+ "stm32_nucleo_f446re": {
+  "name": "STM32 Nucleo-F446RE（模板）",
+  "backend": "arduino-cli",
+  "core": "STMicroelectronics:stm32",
+  "core_url": "https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json",
+  "fqbn": "STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F446RE",
+  "serial_baud": 921600,
+  "ram_bytes": 131072,
+  "verified": false,
+  "notes": "模板；128 KB SRAM，放不下 R1-C-DEC 的整段输入，需改为流式输入（第二步工作）",
+  "marker_pins": [
+   -1,
+   -1,
+   -1,
+   -1
+  ]
+ }
+}

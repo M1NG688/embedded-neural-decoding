@@ -1,0 +1,360 @@
+{
+  "protocol": "DGEN-01 v1.2",
+  "status": "R4-F_revision_pending_change_review",
+  "date": "2026-10-14",
+  "run_authorized": false,
+  "depends_on": "TRAIN-01 v1.0 + freeze addendum F01",
+  "scope": {
+    "D1": 6,
+    "D2": 12,
+    "D3": 24,
+    "total": 42,
+    "ids_from": "ML-01_76种候选结构.json"
+  },
+  "generator_input": {
+    "eeg_frontend": "identical_to_TRAIN-01_F01_through_E1_bandpass_outputs",
+    "bands_hz": [
+      [
+        4,
+        8
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        13,
+        30
+      ]
+    ],
+    "task_bins": 20,
+    "samples_per_bin": 100,
+    "bin_seconds": 0.5,
+    "envelope": "ln(max(mean_square_bin,1e-12)/max(mean_square_reference_window,1e-12))",
+    "cue_period_used": false,
+    "position_source": "mnt.pos_3d_of_EEG_and_NIRS",
+    "neighbours": 4,
+    "neighbour_weight": "1/(euclidean_distance+1e-5)_normalised_to_sum_1_over_valid_neighbours",
+    "streams": [
+      "local_theta",
+      "local_alpha",
+      "local_beta",
+      "global_theta",
+      "global_alpha",
+      "global_beta"
+    ],
+    "tensor_shape": [
+      6,
+      20
+    ],
+    "condition": "NIRS_channel_2D_coordinates_mnt.x_mnt.y",
+    "standardisation": "per_stream_scalar_mean_std_from_generator_training_set_std_floor_1e-12",
+    "clip_after_standardisation": [
+      -5,
+      5
+    ],
+    "uses_real_fnirs_labels_trial_index_or_EOG": false,
+    "explicit_read_windows": "band_signals_in_task_window_[n0,n0+2000)_and_reference_window_[n0-1000,n0-400)_only",
+    "additional_explicit_read_window": false,
+    "front_end_history": "shared_with_A_continuous_causal_filter_states_depend_on_all_earlier_raw_samples",
+    "temporal_semantics": "end_of_task_whole_segment_reconstruction_not_sample_by_sample_causal_prediction",
+    "std_floor_action": "use_1_and_record",
+    "precision_before_network": "float64_then_cast_to_float32_after_standardise_and_clip"
+  },
+  "generator_target": {
+    "signal": "real_HbO_HbR_task_window_after_TRAIN-01_processing_minus_reference_window_mean",
+    "shape": [
+      2,
+      100
+    ],
+    "unit": "micromol/L",
+    "invalid_channel_trials": "excluded_from_generator_training",
+    "scaling": "per_chromophore_scalar_std_from_generator_training_set_no_mean_removal",
+    "loss_target_clip": [
+      -5,
+      5
+    ],
+    "reference_window_generated": false,
+    "std_floor": 1e-12,
+    "std_below_floor_action": "use_1_flag_and_stop_this_generator_training",
+    "fnirs_encoder_input": "same_scaled_and_clipped_target_as_used_in_losses",
+    "precision": "float64_targets_cast_to_float32_inside_generator_outputs_cast_back_to_float64"
+  },
+  "network": {
+    "eeg_encoder": [
+      "Conv1d(6,16,k=5,pad=2)",
+      "ReLU",
+      "Conv1d(16,16,k=5,pad=2)",
+      "ReLU",
+      "Flatten(320)",
+      "Linear(320,32)"
+    ],
+    "fnirs_encoder_training_only": [
+      "Flatten(200)",
+      "Linear(200,64)",
+      "ReLU",
+      "Linear(64,32)"
+    ],
+    "shared_decoder": [
+      "concat(latent32,coords2)",
+      "Linear(34,32)",
+      "ReLU",
+      "Linear(32,200)",
+      "reshape(2,100)"
+    ],
+    "weights_shared_across_36_channels": true,
+    "deployed_parameters": 19784,
+    "training_only_parameters": 14944,
+    "multiply_accumulates_per_channel_trial": 52928,
+    "multiply_accumulates_per_trial_36_channels": 1905408,
+    "loss": "MSE(gen,y)+MSE(autoencode,y)+0.1*(1-cos(e,x0))+0.05*mean((x0-e)^2)",
+    "diffusion": false,
+    "loss_terms": {
+      "L_gen": "mean_over_batch_x_2_x_100_of_squared_error(gen, scaled_clipped_target)",
+      "L_ae": "mean_over_batch_x_2_x_100_of_squared_error(autoencode, scaled_clipped_target)",
+      "L_cos": "batch_mean_of_(1 - dot(e,x0)/max(norm(e)*norm(x0), 1e-8))",
+      "L_lat": "mean_over_batch_x_32_of_(x0-e)^2",
+      "total": "L_gen + L_ae + 0.1*L_cos + 0.05*L_lat"
+    },
+    "mac_count_excludes": "activations_spatial_weighting_filters_features_classifier"
+  },
+  "training": {
+    "optimizer": "Adam",
+    "weight_decay": 1e-05,
+    "batch_size_channel_trials": 256,
+    "pretrain": {
+      "lr": 0.001,
+      "epochs": 30
+    },
+    "finetune": {
+      "lr": 0.0005,
+      "epochs": 20
+    },
+    "t2_own_finetune": {
+      "lr": 0.0005,
+      "epochs": 20
+    },
+    "early_stopping": false,
+    "hyperparameter_search": false,
+    "framework": "PyTorch_2.6.0_CPU_float32_deterministic",
+    "public_pretrained_weights": false,
+    "adam": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 1e-05
+    },
+    "optimizer_reset_each_stage": true,
+    "drop_last_batch": false,
+    "initialisation": "PyTorch_2.6.0_defaults_recorded",
+    "cpu_threads": 4,
+    "nonfinite_loss_gradient_or_weight": "stop_and_report",
+    "precision": "float32_inside_generator_only_frontend_and_downstream_float64_per_F01",
+    "scaling_constants": {
+      "T1_each_generator": "computed_once_from_union_of_its_own_pretrain_and_finetune_lists_fixed_for_both_stages",
+      "T2_own_finetune_variants": "inherit_base_generator_constants_no_recomputation"
+    },
+    "t2_variant_start": "each_variant_copies_base_weights_new_optimizer_variants_not_chained",
+    "model_training_seed": "20261014+1000*outer_index+10*variant_index_same_training_random_stream_for_formal_and_shuffled_chains",
+    "permutation_seed": "77000000+1000*outer_index+10*variant_index_independent_rng_control_only",
+    "what_same_stream_guarantees": {
+      "from_scratch_entry_T1": "identical_initial_weights_for_formal_and_shuffled_chains",
+      "batches": "samples_sorted_by_stable_id_(subject,original_session,trial_ordinal,physical_channel)_then_shuffled_by_training_stream_batch_membership_identical_only_if_valid_sample_id_sets_identical",
+      "when_sets_differ": "log_valid_sample_counts_batch_counts_and_ids_present_on_one_side_only",
+      "T2_finetune_start": "each_chain_starts_from_its_own_base_generator_no_cross_chain_equality_required"
+    }
+  },
+  "isolation": {
+    "groups": "TRAIN-01_fixed_four_groups_of_seven_sorted_training_subjects",
+    "T1_held_out_subject_data_used_anywhere": false,
+    "T2_base_generator": "the_T1_final_generator_for_the_same_subject",
+    "T2_own_finetune_variants": {
+      "MI_only": "own_MI_1_3_5_used_for_inner_training_MA_session_features",
+      "hold_out_session_2": "own_MI_1_3_5_plus_MA_4_generate_session_2_final_training_and_inner_validation_of_session_2",
+      "hold_out_session_4": "own_MI_1_3_5_plus_MA_2_generate_session_4_final_training_and_inner_validation_of_session_4",
+      "final": "own_MI_1_3_5_plus_MA_2_and_4_generate_test_session_6"
+    },
+    "T2_test_session_6_used_anywhere": false,
+    "inner_validation_simplification": "WITHDRAWN_in_v1.1_strict_exclusion_applies",
+    "T2_asymmetry_declared": "D_reported_as_other_subjects_plus_MI_pretraining_then_own_calibration_ABC_reported_as_own_two_MA_sessions_difference_not_attributable_to_modality_conversion_alone",
+    "principle": "fNIRS_is_supervised_target_so_any_generator_producing_training_features_must_not_have_seen_EEG_or_fNIRS_of_the_data_being_evaluated_at_outer_or_inner_level_scales_permutations_imputations_follow_same_exclusion",
+    "T1_generators_per_outer_fold": {
+      "final": {
+        "count": 1,
+        "train": "all_28_training_subjects",
+        "use": "held_out_subject_only"
+      },
+      "single_group_excluded": {
+        "count": 4,
+        "train": "21_subjects_excluding_group_g",
+        "use": "final_classifier_training_features_of_group_g_and_inner_validation_features_of_group_g"
+      },
+      "pair_groups_excluded": {
+        "count": 6,
+        "train": "14_subjects_excluding_groups_g_and_h",
+        "use": "inner_training_features_of_group_h_when_validating_group_g"
+      },
+      "total": 11
+    },
+    "T2_inner_example": "train_on_session_2_features_from_MI_only_variant_validate_on_session_4_features_from_hold_out_session_4_variant",
+    "T2_time_note": "own_MI_session_5_recorded_after_MA_2_and_4_inner_swap_is_offline_selection_all_finetune_data_precede_test_session_6",
+    "inner_invariance_scope": "training_side_generators_scaling_imputation_training_features_and_classifier_parameters_at_fixed_C_not_validation_scores_or_selected_C"
+  },
+  "downstream": {
+    "features_on_generated": "TRAIN-01_N1_N2_N3_with_reference_mean_zero",
+    "D1": "generated_features_one_head",
+    "D2_FEAT_order": "real_fNIRS_then_generated_same_N_group",
+    "D2_DEC_heads": [
+      "real_fNIRS",
+      "generated"
+    ],
+    "D3_FEAT_order": "EEG_then_generated",
+    "D3_DEC_heads": [
+      "EEG",
+      "generated"
+    ],
+    "acceptance_D1_D3": "valid_brain_channels>=24_and_valid_generated_channels>=29",
+    "acceptance_D2": "additionally_valid_real_nirs_physical_channels>=29",
+    "missing_generated_channel_features": "training_mean_imputation_as_TRAIN-01",
+    "classifiers_fusion_inner_validation_metrics": "as_TRAIN-01_F01"
+  },
+  "fidelity_verification_outer_test_only": {
+    "generator_used": "final_generators_only",
+    "common_valid_set": "real_target_valid_per_TRAIN-01_AND_generated_channel_valid",
+    "missing_handling": "no_imputation_of_real_targets_NA_never_recorded_as_zero_valid_counts_saved_at_every_level",
+    "unit": "micromol/L",
+    "waveform": {
+      "pearson_r": "over_100_points_NA_if_either_population_variance<=1e-12",
+      "nrmse": "rmse_over_100_points_divided_by_population_std_ddof0_of_all_time_samples_of_real_curves_pooled_over_common_valid_trials_of_same_test_subject_channel_chromophore_NA_if_fewer_than_2_trials_or_denominator<=1e-12",
+      "r_residual": "pearson_after_subtracting_mean_curve_comparator_from_both_same_NA_rule"
+    },
+    "feature_level": {
+      "features": [
+        "N1_mean",
+        "N1_slope"
+      ],
+      "across_trial_r": "pearson_across_common_valid_test_trials_of_subject_channel_chromophore_NA_if_fewer_than_5_trials_or_constant",
+      "within_class_r": "computed_separately_in_MA_and_BL_trials_each_needing_at_least_5_then_averaged_NA_if_either_unavailable"
+    },
+    "comparators": {
+      "mean_curve": "mean_of_valid_MA_session_real_targets_in_training_list_unscaled_unclipped_T1_28_training_subjects_T2_own_two_MA_development_sessions_no_MI",
+      "ridge": {
+        "sharing": "one_model_shared_across_36_channels",
+        "inputs": "same_standardised_clipped_120_envelope_values_plus_2_coordinates_plus_unpenalised_intercept",
+        "outputs": "200_scaled_clipped_targets_rescaled_by_target_std",
+        "lambda": 100,
+        "training_data": "all_data_seen_by_the_corresponding_final_generator_single_fit_no_stages",
+        "constants": "same_as_corresponding_final_generator"
+      }
+    },
+    "aggregation": {
+      "waveform": "median_over_trials_then_median_over_channels_per_subject_and_chromophore_then_mean_and_subject_bootstrap_CI",
+      "feature": "median_over_channels_per_subject_chromophore_feature_then_mean_and_subject_bootstrap_CI",
+      "chromophores_reported_separately": true,
+      "same_common_valid_set_for_all_three_methods": true
+    },
+    "no_significance_tests_over_time_points": true,
+    "figures": [
+      "class_average_curves",
+      "task_window_mean_topographies"
+    ],
+    "used_for_selection": false,
+    "na_note": "same_common_valid_input_set_does_not_imply_every_metric_defined_for_every_method_e.g._mean_curve_feature_correlation_is_NA_by_construction_output_NA_with_reason_and_valid_counts"
+  },
+  "controls": {
+    "information_matched_reference": "A_is_common_observation_range_reference_not_identical_information_representation_A-E1_aggregates_each_band_to_one_value_generator_sees_0.5s_temporal_envelope",
+    "within_class_shuffled_pairing_generator": {
+      "same_as_formal": [
+        "architecture",
+        "training_settings",
+        "training_lists",
+        "training_random_stream"
+      ],
+      "permutation_unit": "whole_trial_all_36_channels_both_chromophores_moved_together_with_target_quality_mask_within_subject_original_session_class",
+      "valid_sample_rule": "source_EEG_valid_AND_permuted_target_valid",
+      "logged": [
+        "permutation_id",
+        "fixed_point_count",
+        "permutable_trial_count",
+        "training_sample_count_difference_vs_formal",
+        "valid_sample_count_formal_vs_shuffled",
+        "batch_count_formal_vs_shuffled",
+        "sample_ids_on_one_side_only"
+      ],
+      "evaluated_structures": [
+        "D1-N1-LDA",
+        "D3-E1-N1-FEAT-LDA"
+      ],
+      "outer_instances": 116,
+      "generators_needed": "final_and_single_group_excluded_for_T1_hold_out_2_hold_out_4_and_final_for_T2_no_inner_validation_because_LDA",
+      "interpretation_wording": "no_observed_benefit_of_trial_level_pairing_compatible_with_class_level_association_not_equivalence_not_unique_mechanism_proof",
+      "also_serves_as": "same_deployed_structure_and_per_trial_forward_MAC_only_training_samples_updates_and_time_reported_from_logs",
+      "initial_weights_identical": "only_for_from_scratch_T1_generators",
+      "T2_base_generator": "shuffled_version_of_T1_final_generator_of_the_same_outer_fold_not_the_formal_one",
+      "T2_variants": [
+        "hold_out_session_2",
+        "hold_out_session_4",
+        "final"
+      ],
+      "T2_variant_start": "copy_weights_and_scaling_constants_of_shuffled_base_new_optimizer_own_data_also_within_class_whole_trial_permuted",
+      "inheritance_logged": [
+        "base_generator_id",
+        "base_weights_sha256",
+        "inherited_scaling_constants"
+      ]
+    },
+    "inherited": [
+      "EEG-REF-E1-LDA",
+      "EEG-REF-E2-LDA",
+      "EOG-E1-LDA",
+      "EOG-E2-LDA",
+      "pair_position_stratification"
+    ]
+  },
+  "statistics": {
+    "D_reference_structures": [
+      "D1-N1-LDA",
+      "D2-N1-FEAT-LDA",
+      "D3-E1-N1-FEAT-LDA"
+    ],
+    "D_family_pairs_per_task": [
+      "D3ref_minus_A-E1-LDA",
+      "D2ref_minus_B-N1-LDA",
+      "D1ref_minus_B-N1-LDA"
+    ],
+    "D_family_tests": 6,
+    "correction": "Holm_within_D_family_separate_from_ABC_family_alpha_0.05",
+    "bootstrap_and_wilcoxon": "as_TRAIN-01",
+    "other_39_structures": "exploratory_all_reported",
+    "D2_vs_C": "exploratory_but_must_be_reported",
+    "family_scope_note": "ABC_family_of_4_and_D_family_of_6_each_control_their_own_FWER_no_claim_of_joint_control_over_10_tests"
+  },
+  "run_volume_estimate_unmeasured": {
+    "formal": {
+      "full_trainings_T1": 319,
+      "short_finetunes_T2": 116
+    },
+    "shuffled_control": {
+      "full_trainings_T1": 145,
+      "short_finetunes_T2": 87
+    },
+    "total": {
+      "full": 464,
+      "short": 203
+    },
+    "v1.0_estimate": {
+      "full": 290,
+      "short": 174
+    }
+  },
+  "revision_of": {
+    "version": "1.1",
+    "sha256": "ba87b1e19ab1f8b8d3faa7c1eb7ce471946b2e30e9e0a2816228de6637639ce7",
+    "review": "2026-10-14_员工6号_DGEN-01_v1.1_复核.md",
+    "items": [
+      "R4-F"
+    ]
+  }
+}
